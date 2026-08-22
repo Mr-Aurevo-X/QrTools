@@ -25,7 +25,7 @@ Double-click `QrTools.exe` to run (no install).
 Windows peut afficher « potentiellement dangereux » : les binaires ne sont pas signés Authenticode (pas de certificat éditeur payant). C’est un avertissement de réputation SmartScreen, pas un verdict antivirus.  
 Windows may flag the app as potentially unsafe: binaries are not Authenticode-signed (no paid publisher certificate). That is a SmartScreen reputation warning, not an antivirus verdict.
 
-Local SoT (public vitrine, **not** in L’Atelier Windows / PC Command):
+Local SoT (standalone Windows, **not** in PC Command hubs):
 
 `C:\path\to\QrTools`
 
