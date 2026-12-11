@@ -7,6 +7,8 @@ use std::path::PathBuf;
 
 pub const DEFAULT_ACCENT: &str = "#e03545";
 pub const RELEASE_REPO: &str = "Mr-Aurevo-X/QrTools";
+/// Origin of this build, shown in the About box. Forks should change it (TRADEMARK.md).
+pub const BUILD_ORIGIN: &str = "mr-aurevo-x/qrtools";
 
 pub fn suite_root() -> PathBuf {
     let local = std::env::var_os("LOCALAPPDATA")

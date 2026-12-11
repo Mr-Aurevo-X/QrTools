@@ -515,7 +515,12 @@ fn local_version(app: &AppHandle) -> String {
 
 #[tauri::command]
 fn get_version(app: AppHandle) -> Value {
-    json!({"ok": true, "version": local_version(&app), "repo": settings::RELEASE_REPO})
+    json!({
+        "ok": true,
+        "version": local_version(&app),
+        "repo": settings::RELEASE_REPO,
+        "origin": settings::BUILD_ORIGIN,
+    })
 }
 
 #[tauri::command]
