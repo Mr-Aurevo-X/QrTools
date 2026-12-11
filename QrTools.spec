@@ -1,6 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
-# Â© 2026 Mr-Aurevo-X Â· QrTools Â· 100% local Â· free Â· updates not guaranteed
-# Proprietary binary â€” redistribution of sources/exe without written consent forbidden.
+# Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# QrTools (legacy Python build): 100% local, free, updates not guaranteed.
 
 a = Analysis(
     ['host\\host.py'],
