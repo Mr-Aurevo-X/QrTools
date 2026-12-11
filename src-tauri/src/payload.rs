@@ -22,7 +22,9 @@ fn as_text(v: Option<&Value>) -> Option<String> {
 
 /// `str(f.get(a) or f.get(b) or ... or "")`
 fn field(f: &Map<String, Value>, keys: &[&str]) -> String {
-    keys.iter().find_map(|k| as_text(f.get(*k))).unwrap_or_default()
+    keys.iter()
+        .find_map(|k| as_text(f.get(*k)))
+        .unwrap_or_default()
 }
 
 fn truthy(f: &Map<String, Value>, key: &str) -> bool {
@@ -88,7 +90,9 @@ pub fn quote(s: &str) -> String {
 }
 
 fn digits_plus(s: &str) -> String {
-    s.chars().filter(|c| c.is_ascii_digit() || *c == '+').collect()
+    s.chars()
+        .filter(|c| c.is_ascii_digit() || *c == '+')
+        .collect()
 }
 
 fn digits_only(s: &str) -> String {
@@ -100,7 +104,9 @@ fn is_date_only(s: &str) -> bool {
     b.len() == 10
         && b[4] == b'-'
         && b[7] == b'-'
-        && b.iter().enumerate().all(|(i, c)| i == 4 || i == 7 || c.is_ascii_digit())
+        && b.iter()
+            .enumerate()
+            .all(|(i, c)| i == 4 || i == 7 || c.is_ascii_digit())
 }
 
 /// Parse `YYYY-MM-DD[T ]HH:MM[:SS[.fff]][Z|±HH:MM]` like `datetime.fromisoformat`.
@@ -165,7 +171,11 @@ fn format_ics_dt(value: &str, all_day: bool) -> String {
 pub fn build_payload(mode: &str, fields: &Value) -> Value {
     let mode = {
         let m = mode.trim().to_lowercase();
-        if m.is_empty() { "text".to_string() } else { m }
+        if m.is_empty() {
+            "text".to_string()
+        } else {
+            m
+        }
     };
     let empty = Map::new();
     let f = fields.as_object().unwrap_or(&empty);
@@ -214,7 +224,11 @@ pub fn build_payload(mode: &str, fields: &Value) -> Value {
                     Some(i) => {
                         let first = &fname[..i];
                         let rest = fname[i..].trim_start();
-                        lines.push(format!("N:{};{};;;", escape_vcard(rest), escape_vcard(first)));
+                        lines.push(format!(
+                            "N:{};{};;;",
+                            escape_vcard(rest),
+                            escape_vcard(first)
+                        ));
                     }
                 }
             }
@@ -339,41 +353,65 @@ mod tests {
     use super::*;
 
     fn p(mode: &str, f: Value) -> String {
-        build_payload(mode, &f)["payload"].as_str().unwrap_or("").to_string()
+        build_payload(mode, &f)["payload"]
+            .as_str()
+            .unwrap_or("")
+            .to_string()
     }
 
     #[test]
     fn wifi() {
         assert_eq!(
-            p("wifi", json!({"ssid": "My;Net", "password": "p:w", "auth": "WPA", "hidden": true})),
+            p(
+                "wifi",
+                json!({"ssid": "My;Net", "password": "p:w", "auth": "WPA", "hidden": true})
+            ),
             "WIFI:T:WPA;S:My\\;Net;P:p\\:w;H:true;;"
         );
-        assert_eq!(p("wifi", json!({"ssid": "a", "auth": "nopass"})), "WIFI:T:NOPASS;S:a;H:false;;");
+        assert_eq!(
+            p("wifi", json!({"ssid": "a", "auth": "nopass"})),
+            "WIFI:T:NOPASS;S:a;H:false;;"
+        );
     }
 
     #[test]
     fn url_and_email() {
-        assert_eq!(p("url", json!({"url": "example.com"})), "https://example.com");
+        assert_eq!(
+            p("url", json!({"url": "example.com"})),
+            "https://example.com"
+        );
         assert_eq!(p("url", json!({"url": "mailto:x@y"})), "mailto:x@y");
         assert_eq!(
-            p("email", json!({"to": "a@b.c", "subject": "Salut é", "body": "a b"})),
+            p(
+                "email",
+                json!({"to": "a@b.c", "subject": "Salut é", "body": "a b"})
+            ),
             "mailto:a@b.c?subject=Salut%20%C3%A9&body=a%20b"
         );
     }
 
     #[test]
     fn vcard_names() {
-        let v = p("vcard", json!({"fullName": "Jean Paul Dupont", "tel": "+32 1"}));
+        let v = p(
+            "vcard",
+            json!({"fullName": "Jean Paul Dupont", "tel": "+32 1"}),
+        );
         assert!(v.contains("N:Paul Dupont;Jean;;;"));
         assert!(v.contains("TEL;TYPE=CELL:+32 1"));
     }
 
     #[test]
     fn event_dates() {
-        let v = p("event", json!({"summary": "", "start": "2026-12-11T14:30", "end": "2026-12-11T15:00"}));
+        let v = p(
+            "event",
+            json!({"summary": "", "start": "2026-12-11T14:30", "end": "2026-12-11T15:00"}),
+        );
         assert!(v.contains("SUMMARY:Event"));
         assert!(v.contains("DTSTART:20261211T143000"));
-        let v = p("event", json!({"start": "2026-12-11T14:30", "allDay": true}));
+        let v = p(
+            "event",
+            json!({"start": "2026-12-11T14:30", "allDay": true}),
+        );
         assert!(v.contains("DTSTART;VALUE=DATE:20261211"));
         assert!(v.contains("\r\n"));
     }
@@ -381,9 +419,18 @@ mod tests {
     #[test]
     fn misc() {
         assert_eq!(p("tel", json!({"tel": "+32 (0) 470"})), "tel:+320470");
-        assert_eq!(p("whatsapp", json!({"tel": "+32 470", "text": "hi!"})), "https://wa.me/32470?text=hi%21");
-        assert_eq!(p("geo", json!({"lat": "50.8", "lon": "4.3", "label": "Bxl"})), "geo:50.8,4.3?q=Bxl");
-        assert_eq!(build_payload("text", &json!({"text": "  "}))["ok"], json!(false));
+        assert_eq!(
+            p("whatsapp", json!({"tel": "+32 470", "text": "hi!"})),
+            "https://wa.me/32470?text=hi%21"
+        );
+        assert_eq!(
+            p("geo", json!({"lat": "50.8", "lon": "4.3", "label": "Bxl"})),
+            "geo:50.8,4.3?q=Bxl"
+        );
+        assert_eq!(
+            build_payload("text", &json!({"text": "  "}))["ok"],
+            json!(false)
+        );
         assert_eq!(build_payload("nope", &json!({}))["ok"], json!(false));
     }
 }

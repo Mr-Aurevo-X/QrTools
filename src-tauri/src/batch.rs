@@ -10,7 +10,9 @@ pub struct Row {
 }
 
 /// Minimal `csv.reader` (comma, `"` quoting, doubled quotes) over one logical record.
-fn parse_csv_record(lines: &mut std::iter::Peekable<std::slice::Iter<'_, &str>>) -> Option<Vec<String>> {
+fn parse_csv_record(
+    lines: &mut std::iter::Peekable<std::slice::Iter<'_, &str>>,
+) -> Option<Vec<String>> {
     let first = lines.next()?;
     if first.is_empty() {
         return Some(Vec::new());
@@ -66,14 +68,20 @@ pub fn parse_rows(text: &str, csv_mode: bool) -> Vec<Row> {
             if payload.is_empty() {
                 continue;
             }
-            let name = cells.get(1).map(|s| s.trim().to_string()).unwrap_or_default();
+            let name = cells
+                .get(1)
+                .map(|s| s.trim().to_string())
+                .unwrap_or_default();
             rows.push(Row { payload, name });
         }
     } else {
         for ln in lines {
             let payload = ln.trim();
             if !payload.is_empty() {
-                rows.push(Row { payload: payload.to_string(), name: String::new() });
+                rows.push(Row {
+                    payload: payload.to_string(),
+                    name: String::new(),
+                });
             }
         }
     }
@@ -95,8 +103,16 @@ pub fn slugify(value: &str, fallback: &str) -> String {
             in_bad = true;
         }
     }
-    let out: String = out.trim_matches(|c| matches!(c, '-' | '_' | '.')).chars().take(48).collect();
-    if out.is_empty() { fallback.to_string() } else { out }
+    let out: String = out
+        .trim_matches(|c| matches!(c, '-' | '_' | '.'))
+        .chars()
+        .take(48)
+        .collect();
+    if out.is_empty() {
+        fallback.to_string()
+    } else {
+        out
+    }
 }
 
 /// Decode an imported list: UTF-8 (with/without BOM), else Windows-1252.
@@ -106,9 +122,9 @@ pub fn decode_text(data: &[u8]) -> String {
         return s.to_string();
     }
     const CP1252: [u16; 32] = [
-        0x20AC, 0x81, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, 0x02C6, 0x2030, 0x0160, 0x2039, 0x0152,
-        0x8D, 0x017D, 0x8F, 0x90, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x02DC, 0x2122,
-        0x0161, 0x203A, 0x0153, 0x9D, 0x017E, 0x0178,
+        0x20AC, 0x81, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, 0x02C6, 0x2030, 0x0160,
+        0x2039, 0x0152, 0x8D, 0x017D, 0x8F, 0x90, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013,
+        0x2014, 0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, 0x9D, 0x017E, 0x0178,
     ];
     data.iter()
         .map(|&b| match b {
@@ -130,7 +146,10 @@ mod tests {
         assert_eq!(r.len(), 2);
         assert_eq!(r[0].payload, "https://x.y/a,b");
         assert_eq!(r[0].name, "Mon nom");
-        assert_eq!(slugify("https://exemple.com/a b?c=1", "qr"), "exemple.com-a-b-c-1");
+        assert_eq!(
+            slugify("https://exemple.com/a b?c=1", "qr"),
+            "exemple.com-a-b-c-1"
+        );
         assert_eq!(slugify("***", "qr-001"), "qr-001");
         assert_eq!(decode_text(&[0x63, 0x61, 0x66, 0xE9]), "café");
     }

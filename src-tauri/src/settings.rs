@@ -12,7 +12,9 @@ pub fn suite_root() -> PathBuf {
     let local = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let home = std::env::var_os("USERPROFILE").map(PathBuf::from).unwrap_or_default();
+            let home = std::env::var_os("USERPROFILE")
+                .map(PathBuf::from)
+                .unwrap_or_default();
             home.join("AppData").join("Local")
         });
     local.join("Mr-Aurevo-X")
@@ -27,7 +29,9 @@ pub fn app_settings_path() -> PathBuf {
 }
 
 fn read_json(path: &PathBuf) -> Map<String, Value> {
-    let Ok(bytes) = std::fs::read(path) else { return Map::new() };
+    let Ok(bytes) = std::fs::read(path) else {
+        return Map::new();
+    };
     let body = bytes.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(&bytes);
     match serde_json::from_slice::<Value>(body) {
         Ok(Value::Object(m)) => m,
@@ -64,7 +68,11 @@ pub fn merge_app(patch: Map<String, Value>) -> Map<String, Value> {
 }
 
 fn str_key(m: &Map<String, Value>, k: &str) -> String {
-    m.get(k).and_then(Value::as_str).unwrap_or("").trim().to_string()
+    m.get(k)
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .trim()
+        .to_string()
 }
 
 fn valid_accent(s: &str) -> bool {
@@ -78,21 +86,36 @@ pub fn accent() -> String {
         return env.to_string();
     }
     let a = str_key(&read_user(), "accent");
-    if valid_accent(&a) { a } else { DEFAULT_ACCENT.to_string() }
+    if valid_accent(&a) {
+        a
+    } else {
+        DEFAULT_ACCENT.to_string()
+    }
 }
 
 pub fn language() -> String {
-    let env = std::env::var("MRAUREVOX_LANG").unwrap_or_default().trim().to_lowercase();
+    let env = std::env::var("MRAUREVOX_LANG")
+        .unwrap_or_default()
+        .trim()
+        .to_lowercase();
     if env == "fr" || env == "en" {
         return env;
     }
     let l = str_key(&read_user(), "language").to_lowercase();
-    if l == "fr" || l == "en" { l } else { "fr".into() }
+    if l == "fr" || l == "en" {
+        l
+    } else {
+        "fr".into()
+    }
 }
 
 pub fn theme() -> String {
     let t = str_key(&read_user(), "theme").to_lowercase();
-    if t == "dark" || t == "light" { t } else { "dark".into() }
+    if t == "dark" || t == "light" {
+        t
+    } else {
+        "dark".into()
+    }
 }
 
 fn truthy(v: &Value) -> bool {

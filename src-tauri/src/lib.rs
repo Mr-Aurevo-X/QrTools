@@ -53,7 +53,9 @@ fn clipboard_text(text: &str) -> Result<(), String> {
 }
 
 fn clipboard_png(png: &[u8]) -> Result<(), String> {
-    let img = image::load_from_memory(png).map_err(|e| e.to_string())?.to_rgba8();
+    let img = image::load_from_memory(png)
+        .map_err(|e| e.to_string())?
+        .to_rgba8();
     let (w, h) = img.dimensions();
     let mut cb = arboard::Clipboard::new().map_err(|e| e.to_string())?;
     cb.set_image(arboard::ImageData {
@@ -74,14 +76,22 @@ fn copy_text(text: Option<String>) -> Value {
 
 #[tauri::command]
 fn copy_payload(state: State<'_, AppState>, text: Option<String>) -> Value {
-    let text = text.unwrap_or_else(|| state.0.lock().map(|l| l.payload.clone()).unwrap_or_default());
+    let text = text.unwrap_or_else(|| {
+        state
+            .0
+            .lock()
+            .map(|l| l.payload.clone())
+            .unwrap_or_default()
+    });
     copy_text(Some(text))
 }
 
 #[tauri::command]
 fn copy_image(state: State<'_, AppState>) -> Value {
     let png = state.0.lock().ok().and_then(|l| l.png.clone());
-    let Some(png) = png else { return err("No QR generated yet") };
+    let Some(png) = png else {
+        return err("No QR generated yet");
+    };
     match clipboard_png(&png) {
         Ok(()) => json!({"ok": true}),
         Err(e) => err(e),
@@ -138,14 +148,29 @@ fn generate(
 }
 
 #[tauri::command]
-async fn save_png(app: AppHandle, window: WebviewWindow, state: State<'_, AppState>, suggested_name: Option<String>) -> Res {
+async fn save_png(
+    app: AppHandle,
+    window: WebviewWindow,
+    state: State<'_, AppState>,
+    suggested_name: Option<String>,
+) -> Res {
     let png = state.0.lock().ok().and_then(|l| l.png.clone());
-    let Some(png) = png else { return Ok(err("No QR generated yet")) };
-    let mut name = suggested_name.map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).unwrap_or_else(|| "QrTools.png".into());
+    let Some(png) = png else {
+        return Ok(err("No QR generated yet"));
+    };
+    let mut name = suggested_name
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| "QrTools.png".into());
     if !name.to_lowercase().ends_with(".png") {
         name.push_str(".png");
     }
-    let mut dlg = app.dialog().file().set_parent(&window).set_file_name(&name).add_filter("PNG", &["png"]);
+    let mut dlg = app
+        .dialog()
+        .file()
+        .set_parent(&window)
+        .set_file_name(&name)
+        .add_filter("PNG", &["png"]);
     if let Some(d) = downloads_dir(&app) {
         dlg = dlg.set_directory(d);
     }
@@ -161,8 +186,13 @@ async fn save_png(app: AppHandle, window: WebviewWindow, state: State<'_, AppSta
 #[tauri::command]
 fn print_image(state: State<'_, AppState>) -> Value {
     let png = state.0.lock().ok().and_then(|l| l.png.clone());
-    let Some(png) = png else { return err("No QR generated yet") };
-    let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
+    let Some(png) = png else {
+        return err("No QR generated yet");
+    };
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_millis())
+        .unwrap_or(0);
     let path = std::env::temp_dir().join(format!("QrTools_{stamp}.png"));
     if let Err(e) = std::fs::write(&path, png) {
         return err(e);
@@ -183,9 +213,20 @@ fn shell_print(path: &Path) -> Result<(), String> {
     let file = wide(path.as_os_str());
     // SAFETY: valid NUL-terminated UTF-16 buffers that outlive the call.
     let h = unsafe {
-        ShellExecuteW(std::ptr::null_mut(), verb.as_ptr(), file.as_ptr(), std::ptr::null(), std::ptr::null(), SW_SHOWNORMAL)
+        ShellExecuteW(
+            std::ptr::null_mut(),
+            verb.as_ptr(),
+            file.as_ptr(),
+            std::ptr::null(),
+            std::ptr::null(),
+            SW_SHOWNORMAL,
+        )
     };
-    if (h as isize) > 32 { Ok(()) } else { Err(format!("ShellExecute print failed ({})", h as isize)) }
+    if (h as isize) > 32 {
+        Ok(())
+    } else {
+        Err(format!("ShellExecute print failed ({})", h as isize))
+    }
 }
 
 #[cfg(not(windows))]
@@ -205,7 +246,9 @@ async fn import_file(app: AppHandle, window: WebviewWindow) -> Res {
         .add_filter("Tous les fichiers (*.*)", &["*"])
         .blocking_pick_file()
         .and_then(|p| p.into_path().ok());
-    let Some(path) = picked else { return Ok(err("cancelled")) };
+    let Some(path) = picked else {
+        return Ok(err("cancelled"));
+    };
     Ok(match std::fs::read(&path) {
         Ok(data) => json!({
             "ok": true,
@@ -217,14 +260,22 @@ async fn import_file(app: AppHandle, window: WebviewWindow) -> Res {
 }
 
 #[tauri::command]
-fn preview(text: Option<String>, ecc: Option<String>, size: Option<i64>, border: Option<i64>, csv_mode: Option<bool>) -> Value {
+fn preview(
+    text: Option<String>,
+    ecc: Option<String>,
+    size: Option<i64>,
+    border: Option<i64>,
+    csv_mode: Option<bool>,
+) -> Value {
     let rows = batch::parse_rows(&text.unwrap_or_default(), csv_mode.unwrap_or(false));
     let count = rows.len();
     let mut preview_url = Value::Null;
     if let Some(first) = rows.first() {
         let size = clamp_i(Some(size.unwrap_or(512).min(512)), 512, 128, 2048);
         let border = clamp_i(border, 2, 1, 16);
-        if let Ok(r) = render::render_png(&first.payload, ecc.as_deref().unwrap_or("M"), size, border) {
+        if let Ok(r) =
+            render::render_png(&first.payload, ecc.as_deref().unwrap_or("M"), size, border)
+        {
             preview_url = Value::String(render::data_url(&r.png).1);
         }
     }
@@ -320,11 +371,16 @@ fn write_zip(path: &Path, files: &[PathBuf]) -> Result<(), String> {
     use std::io::Write;
     let f = std::fs::File::create(path).map_err(|e| e.to_string())?;
     let mut zw = zip::ZipWriter::new(f);
-    let opts = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
+    let opts = zip::write::SimpleFileOptions::default()
+        .compression_method(zip::CompressionMethod::Deflated);
     for p in files {
-        let name = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        let name = p
+            .file_name()
+            .map(|n| n.to_string_lossy().to_string())
+            .unwrap_or_default();
         zw.start_file(name, opts).map_err(|e| e.to_string())?;
-        zw.write_all(&std::fs::read(p).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+        zw.write_all(&std::fs::read(p).map_err(|e| e.to_string())?)
+            .map_err(|e| e.to_string())?;
     }
     zw.finish().map_err(|e| e.to_string())?;
     Ok(())
@@ -336,8 +392,15 @@ fn reveal(app: AppHandle, path: Option<String>) -> Value {
     if !target.exists() {
         return err("not_found");
     }
-    let dir = if target.is_dir() { target } else { target.parent().map(Path::to_path_buf).unwrap_or(target) };
-    match app.opener().open_path(dir.to_string_lossy().to_string(), None::<&str>) {
+    let dir = if target.is_dir() {
+        target
+    } else {
+        target.parent().map(Path::to_path_buf).unwrap_or(target)
+    };
+    match app
+        .opener()
+        .open_path(dir.to_string_lossy().to_string(), None::<&str>)
+    {
         Ok(()) => json!({"ok": true}),
         Err(e) => err(e),
     }
@@ -346,7 +409,8 @@ fn reveal(app: AppHandle, path: Option<String>) -> Value {
 // ---- support (Discord + crypto) ----------------------------------------
 
 fn crypto_assets() -> Vec<Value> {
-    let data: Value = serde_json::from_str(CRYPTO_JSON.trim_start_matches('\u{feff}')).unwrap_or(Value::Null);
+    let data: Value =
+        serde_json::from_str(CRYPTO_JSON.trim_start_matches('\u{feff}')).unwrap_or(Value::Null);
     let mut out = Vec::new();
     for row in data["assets"].as_array().cloned().unwrap_or_default() {
         let s = |k: &str| row[k].as_str().unwrap_or("").trim().to_string();
@@ -384,7 +448,11 @@ fn copy_crypto_address(asset_id: Option<String>) -> Value {
     }
     let chars: Vec<char> = address.chars().collect();
     let preview = if chars.len() > 16 {
-        format!("{}...{}", chars[..8].iter().collect::<String>(), chars[chars.len() - 6..].iter().collect::<String>())
+        format!(
+            "{}...{}",
+            chars[..8].iter().collect::<String>(),
+            chars[chars.len() - 6..].iter().collect::<String>()
+        )
     } else {
         address.clone()
     };
@@ -427,7 +495,11 @@ fn get_suite_settings() -> Value {
 
 #[tauri::command]
 fn set_suite_language(lang: Option<String>) -> Value {
-    let key = if lang.unwrap_or_default().trim().eq_ignore_ascii_case("en") { "en" } else { "fr" };
+    let key = if lang.unwrap_or_default().trim().eq_ignore_ascii_case("en") {
+        "en"
+    } else {
+        "fr"
+    };
     let mut p = Map::new();
     p.insert("language".into(), json!(key));
     settings::merge_user(p);
@@ -499,7 +571,10 @@ fn set_auto_update(enabled: Option<bool>) -> Value {
 
 #[tauri::command]
 fn apply_update() -> Value {
-    let url = format!("https://github.com/{}/releases/latest", settings::RELEASE_REPO);
+    let url = format!(
+        "https://github.com/{}/releases/latest",
+        settings::RELEASE_REPO
+    );
     json!({
         "ok": false, "applied": false, "error": "in_app_update_disabled",
         "message": "Install from GitHub Releases in your browser.", "repoUrl": url, "htmlUrl": url,
@@ -511,14 +586,26 @@ fn open_release_page(app: AppHandle, url: Option<String>) -> Value {
     let raw = url
         .map(|u| u.trim().to_string())
         .filter(|u| !u.is_empty())
-        .unwrap_or_else(|| format!("https://github.com/{}/releases/latest", settings::RELEASE_REPO));
+        .unwrap_or_else(|| {
+            format!(
+                "https://github.com/{}/releases/latest",
+                settings::RELEASE_REPO
+            )
+        });
     let ok = (|| {
         let rest = raw.strip_prefix("https://")?;
         let (host, path) = rest.split_once('/').unwrap_or((rest, ""));
         let host = host.to_lowercase();
-        let org = path.split('/').find(|p| !p.is_empty()).unwrap_or("").to_lowercase();
+        let org = path
+            .split('/')
+            .find(|p| !p.is_empty())
+            .unwrap_or("")
+            .to_lowercase();
         let path_only = path.split(['?', '#']).next().unwrap_or("").to_lowercase();
-        ((host == "github.com" || host == "www.github.com") && org == "mr-aurevo-x" && path_only.contains("/releases")).then_some(())
+        ((host == "github.com" || host == "www.github.com")
+            && org == "mr-aurevo-x"
+            && path_only.contains("/releases"))
+        .then_some(())
     })();
     if ok.is_none() {
         return err("release URL rejected");
@@ -532,7 +619,10 @@ fn open_release_page(app: AppHandle, url: Option<String>) -> Value {
 #[tauri::command]
 fn get_about_local_paths() -> Value {
     let mut entries = Vec::new();
-    if let Some(dir) = std::env::current_exe().ok().and_then(|p| p.parent().map(Path::to_path_buf)) {
+    if let Some(dir) = std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(Path::to_path_buf))
+    {
         entries.push(json!({
             "id": "app",
             "label": "Install (dossier de l’app)",
@@ -574,7 +664,11 @@ fn window_minimize(window: WebviewWindow) -> Value {
 #[tauri::command]
 fn window_toggle_maximize(window: WebviewWindow) -> Value {
     let maximized = window.is_maximized().unwrap_or(false);
-    let r = if maximized { window.unmaximize() } else { window.maximize() };
+    let r = if maximized {
+        window.unmaximize()
+    } else {
+        window.maximize()
+    };
     match r {
         Ok(()) => json!({"ok": true, "maximized": !maximized}),
         Err(e) => err(e),
@@ -600,7 +694,11 @@ fn window_start_drag(window: WebviewWindow) -> Value {
 #[tauri::command]
 fn window_start_resize(window: tauri::Window, edge: Option<String>) -> Value {
     use tauri_runtime::ResizeDirection as D;
-    let key = edge.unwrap_or_else(|| "right".into()).trim().to_lowercase().replace('_', "-");
+    let key = edge
+        .unwrap_or_else(|| "right".into())
+        .trim()
+        .to_lowercase()
+        .replace('_', "-");
     let dir = match key.as_str() {
         "left" => D::West,
         "right" => D::East,
@@ -670,21 +768,27 @@ mod parity {
 
     #[test]
     fn python_parity() {
-        let Ok(path) = std::env::var("QRTOOLS_PARITY_CASES") else { return };
+        let Ok(path) = std::env::var("QRTOOLS_PARITY_CASES") else {
+            return;
+        };
         let data: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
         let mut bad = 0;
         for c in data["payloads"].as_array().unwrap() {
             let got = payload::build_payload(c["mode"].as_str().unwrap(), &c["fields"]);
             if got != c["expected"] {
                 bad += 1;
-                eprintln!("PAYLOAD {}\n  py: {}\n  rs: {}", c["mode"], c["expected"], got);
+                eprintln!(
+                    "PAYLOAD {}\n  py: {}\n  rs: {}",
+                    c["mode"], c["expected"], got
+                );
             }
         }
         for c in data["rows"].as_array().unwrap() {
-            let got: Vec<Value> = batch::parse_rows(c["text"].as_str().unwrap(), c["csv"].as_bool().unwrap())
-                .into_iter()
-                .map(|r| json!({"payload": r.payload, "name": r.name}))
-                .collect();
+            let got: Vec<Value> =
+                batch::parse_rows(c["text"].as_str().unwrap(), c["csv"].as_bool().unwrap())
+                    .into_iter()
+                    .map(|r| json!({"payload": r.payload, "name": r.name}))
+                    .collect();
             if Value::Array(got.clone()) != c["expected"] {
                 bad += 1;
                 eprintln!("ROWS\n  py: {}\n  rs: {:?}", c["expected"], got);

@@ -42,11 +42,16 @@ pub fn render_png(payload: &str, ecc: &str, size: u32, border: u32) -> Result<Re
         Luma([if dark { 0 } else { 255 }])
     });
     let mut buf = Cursor::new(Vec::new());
-    img.write_to(&mut buf, ImageFormat::Png).map_err(|e| e.to_string())?;
+    img.write_to(&mut buf, ImageFormat::Png)
+        .map_err(|e| e.to_string())?;
     let version = match code.version() {
         Version::Normal(v) | Version::Micro(v) => v,
     };
-    Ok(Rendered { png: buf.into_inner(), ecc: key, version })
+    Ok(Rendered {
+        png: buf.into_inner(),
+        ecc: key,
+        version,
+    })
 }
 
 pub fn data_url(png: &[u8]) -> (String, String) {
