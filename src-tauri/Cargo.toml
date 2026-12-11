@@ -1,9 +1,9 @@
 [package]
 name = "qrtools"
 version = "2.1.0"
-description = "QrTools, générateur local de QR codes multi-payloads"
+description = "QrTools, local multi-payload QR code generator"
 authors = ["Mr-Aurevo-X"]
-license-file = "../LICENSE"
+license = "PolyForm-Noncommercial-1.0.0"
 edition = "2021"
 rust-version = "1.92"
 
