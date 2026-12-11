@@ -7,6 +7,7 @@
 - About: source code link, GPL notice and "provided as is, without warranty"; the local paths list now includes the WebView2 cache folder.
 - Crypto tips window: donation terms shown (voluntary, not a license fee, no refund, check address and network); XRP marked "no destination tag", XLM "no memo".
 - Fix: the Discord and crypto tips buttons opened their target twice per click.
+- French and English everywhere: the crypto tips button, window buttons, tooltips, the batch example text, error messages and the import dialog now follow the language switch; a test checks that both languages have the same keys.
 - Dependencies: `zip` updated to 9.9 for RustSec advisories.
 - Issues are welcome; pull requests are not accepted (issue templates added, the auto-close workflow removed).
 - The build script no longer syncs the UI kit from a folder outside the repository.

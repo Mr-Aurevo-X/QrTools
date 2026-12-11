@@ -54,6 +54,7 @@ QrTools is a [Tauri 2](https://tauri.app) app: a Rust backend in `src-tauri/` an
 
 ```powershell
 npm ci
+npm test
 cd src-tauri
 cargo test
 cd ..
