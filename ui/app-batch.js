@@ -34,6 +34,7 @@
       errCancelled: "Annulé.",
       errGeneric: "Erreur : {err}",
       importedName: "Importé : {name} ({n} lignes)",
+      inputPlaceholder: "https://exemple.com/1\nhttps://exemple.com/2\nWIFI:T:WPA;S:MonReseau;P:motdepasse;;\nTexte libre…",
     },
     en: {
       inputTitle: "Entries (one per line)",
@@ -59,6 +60,7 @@
       errCancelled: "Cancelled.",
       errGeneric: "Error: {err}",
       importedName: "Imported: {name} ({n} lines)",
+      inputPlaceholder: "https://example.com/1\nhttps://example.com/2\nWIFI:T:WPA;S:MyNetwork;P:password;;\nFree text…",
     },
   };
 
@@ -214,6 +216,8 @@
       const key = el.getAttribute("data-i18n");
       if (key && BATCH_I18N.fr[key]) el.textContent = t(key);
     });
+    const input = $("inputText");
+    if (input) input.setAttribute("placeholder", t("inputPlaceholder"));
   }
 
   function wire() {

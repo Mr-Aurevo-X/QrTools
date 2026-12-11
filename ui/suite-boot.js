@@ -68,6 +68,10 @@
       const key = node.getAttribute("data-i18n-aria");
       if (key && pack[key] != null) node.setAttribute("aria-label", pack[key]);
     });
+    document.querySelectorAll("[data-i18n-alt]").forEach((node) => {
+      const key = node.getAttribute("data-i18n-alt");
+      if (key && pack[key] != null) node.setAttribute("alt", pack[key]);
+    });
     const privacy = document.getElementById("privacyNote") || document.querySelector(".privacy-note");
     if (privacy) {
       const custom = pack.privacy;

@@ -42,6 +42,20 @@
       aboutHintOff: "Désactivé : aucune requête GitHub. 100% local hors actions utilisateur.",
       aboutVersion: "Version {ver}",
       aboutCraftedBy: "façonné par Mr-Aurevo-X",
+      supportCrypto: "Dons crypto",
+      supportAria: "Soutien facultatif",
+      winGroup: "Fenêtre",
+      winMinTitle: "Réduire",
+      winMaxTitle: "Agrandir",
+      winCloseTitle: "Fermer",
+      winCloseLabel: "fermer",
+      qrPreviewAlt: "Aperçu du QR code",
+      aboutRepoAria: "Dépôt GitHub",
+      btnCopyRepoTitle: "Copier le lien",
+      aboutLegalAria: "Documents légaux",
+      legalLoadError: "Impossible de charger {file}.",
+      errEmptyPayload: "Rien à encoder : remplis au moins un champ.",
+      errNoQr: "Aucun QR généré pour l’instant.",
       aboutLegalTerms: "CGU",
       aboutLegalPrivacy: "Confidentialité",
       aboutLegalMentions: "Mentions",
@@ -151,6 +165,20 @@
       aboutHintOff: "Off: no GitHub requests. 100% local except user actions.",
       aboutVersion: "Version {ver}",
       aboutCraftedBy: "crafted by Mr-Aurevo-X",
+      supportCrypto: "Crypto tips",
+      supportAria: "Optional support",
+      winGroup: "Window",
+      winMinTitle: "Minimize",
+      winMaxTitle: "Maximize",
+      winCloseTitle: "Close",
+      winCloseLabel: "close",
+      qrPreviewAlt: "QR code preview",
+      aboutRepoAria: "GitHub repository",
+      btnCopyRepoTitle: "Copy the link",
+      aboutLegalAria: "Legal documents",
+      legalLoadError: "Could not load {file}.",
+      errEmptyPayload: "Nothing to encode: fill in at least one field.",
+      errNoQr: "No QR code generated yet.",
       aboutLegalTerms: "Terms",
       aboutLegalPrivacy: "Privacy",
       aboutLegalMentions: "Legal notice",
@@ -593,6 +621,15 @@
     }
   }
 
+  // Host errors are English codes; show the known ones in the interface language.
+  const HOST_ERRORS = { "Empty payload": "errEmptyPayload", "No QR generated yet": "errNoQr" };
+  function errText(res, fallbackKey) {
+    const raw = res && res.error;
+    if (!raw) return t(fallbackKey);
+    if (HOST_ERRORS[raw]) return t(HOST_ERRORS[raw]);
+    return `${t(fallbackKey)} (${raw})`;
+  }
+
   async function generate() {
     const api = await apiReady();
     if (!api || !api.generate) {
@@ -603,7 +640,7 @@
     try {
       const res = await api.generate(state.mode, collectFields(), state.ecc, state.size, state.border);
       if (!res || !res.ok) {
-        setStatus((res && res.error) || t("fail"));
+        setStatus(errText(res, "fail"));
         showPreview("");
         el.payloadOut.value = "";
         return;
@@ -625,7 +662,7 @@
       const res = await api.save_png("QrTools.png");
       if (res && res.ok) setStatus(t("saved") + (res.path ? " — " + res.path : ""));
       else if (res && res.error === "cancelled") setStatus(t("cancelled"));
-      else setStatus((res && res.error) || t("fail"));
+      else setStatus(errText(res, "fail"));
     } catch (e) {
       setStatus(String(e.message || e));
     }
@@ -656,7 +693,7 @@
     try {
       const res = await api.print_image();
       if (res && res.ok) setStatus(t("printed"));
-      else setStatus((res && res.error) || t("printFail"));
+      else setStatus(errText(res, "printFail"));
     } catch (e) {
       setStatus(String(e.message || e) || t("printFail"));
     }
@@ -907,7 +944,7 @@
         const file = `${kind}.${lang}.md`;
         try {
           const res = await fetch(`legal/${file}`, { cache: "no-store" });
-          body.textContent = res.ok ? await res.text() : `Impossible de charger ${file}`;
+          body.textContent = res.ok ? await res.text() : t("legalLoadError").replace("{file}", file);
           body.hidden = false;
         } catch (err) {
           body.textContent = String(err);

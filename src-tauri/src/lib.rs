@@ -238,12 +238,17 @@ fn shell_print(_path: &Path) -> Result<(), String> {
 
 #[tauri::command]
 async fn import_file(app: AppHandle, window: WebviewWindow) -> Res {
+    let (lists, all_files) = if settings::language() == "en" {
+        ("Lists (*.csv;*.txt)", "All files (*.*)")
+    } else {
+        ("Listes (*.csv;*.txt)", "Tous les fichiers (*.*)")
+    };
     let picked = app
         .dialog()
         .file()
         .set_parent(&window)
-        .add_filter("Listes (*.csv;*.txt)", &["csv", "txt"])
-        .add_filter("Tous les fichiers (*.*)", &["*"])
+        .add_filter(lists, &["csv", "txt"])
+        .add_filter(all_files, &["*"])
         .blocking_pick_file()
         .and_then(|p| p.into_path().ok());
     let Some(path) = picked else {

@@ -27,7 +27,7 @@
     fr: {
       title: "Dons crypto",
       blurb:
-        "Tips facultatifs pour l’atelier. Copie l’adresse depuis ce tableau — jamais depuis une capture d’écran.",
+        "Tips facultatifs pour soutenir le projet. Copie l’adresse depuis ce tableau — jamais depuis une capture d’écran.",
       terms:
         "Dons volontaires : ce n’est pas un prix de licence, ils n’achètent ni support, ni mise à jour, ni droit. Aucun remboursement (une transaction crypto est irréversible). Vérifie l’adresse et le réseau avant d’envoyer.",
       asset: "Actif",
@@ -43,7 +43,7 @@
     en: {
       title: "Crypto tips",
       blurb:
-        "Optional tips for the workshop. Copy the address from this table — never from a screenshot.",
+        "Optional tips to support the project. Copy the address from this table — never from a screenshot.",
       terms:
         "Donations are voluntary: they are not a license fee and buy no support, update or right. No refund (crypto transactions are irreversible). Check the address and the network before you send.",
       asset: "Asset",
