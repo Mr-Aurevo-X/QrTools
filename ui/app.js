@@ -56,11 +56,9 @@
       btnClose: "Fermer",
       updateTitle: "Nouvelle version disponible",
       updateDetail: "v{local} → v{remote}",
-      btnUpdate: "Mettre à jour",
       btnLater: "Plus tard",
       updateApplying: "Mise à jour des sources…",
       updateDone: "Sources à jour — relancez Lancer.bat",
-      updateFail: "Mise à jour impossible",
       hostMissing: "Host indisponible",
       ready: "Prêt",
       fail: "Échec",
@@ -166,11 +164,9 @@
       btnClose: "Close",
       updateTitle: "New version available",
       updateDetail: "v{local} → v{remote}",
-      btnUpdate: "Update",
       btnLater: "Later",
       updateApplying: "Updating sources…",
       updateDone: "Sources updated — relaunch Lancer.bat",
-      updateFail: "Update failed",
       hostMissing: "Host unavailable",
       ready: "Ready",
       fail: "Failed",
@@ -305,7 +301,6 @@
     updateBanner: document.getElementById("updateBanner"),
     updateTitle: document.getElementById("updateTitle"),
     updateDetail: document.getElementById("updateDetail"),
-    btnUpdateNow: document.getElementById("btnUpdateNow"),
     btnUpdateLater: document.getElementById("btnUpdateLater"),
   };
 
@@ -697,7 +692,6 @@
     el.btnAbout.textContent = t("btnAbout");
     el.qrEmpty.textContent = t("emptyPreview");
     if (el.updateTitle) el.updateTitle.textContent = t("updateTitle");
-    if (el.btnUpdateNow) el.btnUpdateNow.textContent = t("btnUpdate");
     if (el.btnUpdateLater) el.btnUpdateLater.textContent = t("btnLater");
   }
 
@@ -709,7 +703,6 @@
       .replace("{remote}", info.remote || "?");
     if (el.updateDetail) el.updateDetail.textContent = detail;
     if (el.updateTitle) el.updateTitle.textContent = t("updateTitle");
-    if (el.btnUpdateNow) el.btnUpdateNow.textContent = t("btnUpdate");
     if (el.btnUpdateLater) el.btnUpdateLater.textContent = t("btnLater");
     el.updateBanner.hidden = false;
   }
@@ -1035,26 +1028,6 @@
     }
   }
 
-  async function applyUpdateNow() {
-    const api = await apiReady();
-    if (!api || !api.apply_update) return;
-    if (el.btnUpdateNow) el.btnUpdateNow.disabled = true;
-    setStatus(t("updateApplying"));
-    try {
-      const res = await api.apply_update();
-      if (res && res.ok && res.applied) {
-        setStatus(t("updateDone"));
-        hideUpdateBanner();
-        return;
-      }
-      setStatus((res && res.error) || t("updateFail"));
-    } catch (e) {
-      setStatus(String(e.message || e) || t("updateFail"));
-    } finally {
-      if (el.btnUpdateNow) el.btnUpdateNow.disabled = false;
-    }
-  }
-
   async function dismissUpdateLater() {
     const api = await apiReady();
     hideUpdateBanner();
@@ -1095,7 +1068,7 @@
   document.getElementById("aboutRepoUrl")?.addEventListener("focus", (ev) => {
     try { ev.target.select(); } catch (_) {}
   });
-  const btnRel = document.getElementById("btnOpenRelease") || el.btnUpdateNow;
+  const btnRel = document.getElementById("btnOpenRelease");
   if (btnRel) btnRel.addEventListener("click", openReleaseInBrowser);
   if (el.btnUpdateLater) el.btnUpdateLater.addEventListener("click", dismissUpdateLater);
 
