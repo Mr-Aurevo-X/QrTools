@@ -3,12 +3,9 @@
 :: Author: Mr-Aurevo-X
 
 @echo off
-REM (c) 2026 Mr-Aurevo-X / QrTools / LEGACY build (Python + PyInstaller), kept for comparison.
+REM QrTools: LEGACY build (Python + PyInstaller), kept for comparison.
 REM New build: ..\Build.cmd (Tauri + NSIS).
 cd /d "%~dp0.."
-if exist "ui\vendor\pc-command-kit\" if exist "..\..\02_Shared_Infrastructure\UI-proprietaire\scripts\sync-ui-kit.ps1" (
-  powershell -NoProfile -ExecutionPolicy Bypass -File "..\..\02_Shared_Infrastructure\UI-proprietaire\scripts\sync-ui-kit.ps1" -Target "%CD%\ui\vendor\pc-command-kit" -KitRoot "..\..\02_Shared_Infrastructure\UI-proprietaire"
-)
 if exist ".venv\Scripts\python.exe" (
   ".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean QrTools.spec
 ) else (
