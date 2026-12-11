@@ -1,94 +1,99 @@
 # QrTools
 
-[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
+A local QR code generator for Windows: make one code or a whole batch from text, links, Wi-Fi, contacts and more, then save, print or export them as PNG or ZIP.
 
-Multi-payload QR code generator for Windows: 100% local, free, no account, no telemetry.
-Make one QR code at a time or a whole batch, then export PNG files or a ZIP.
+[![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/QrTools?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/QrTools/releases/latest)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
+![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-informational?style=flat-square)
 
 ![QrTools](docs/screenshots/ui.png)
 
-## Download
-
-Get the latest release from [Releases](https://github.com/Mr-Aurevo-X/QrTools/releases/latest):
-
-- **`QrTools_<version>_x64-setup.exe`**: the recommended installer. It installs per user (no admin rights), adds a Start menu entry and an uninstaller (Settings › Apps).
-- **`QrTools.exe`**: the same app as a single portable file, with no install.
-
-Your preferences are kept when you update from an older version.
-
-The binaries are not Authenticode-signed (no paid code-signing certificate), so Windows SmartScreen may warn that the app is "potentially unsafe". That is a reputation warning, not an antivirus verdict: choose "More info" › "Run anyway", or build it yourself from source (see below).
-
-Requirements: Windows 10 or 11, 64-bit, with the Microsoft Edge WebView2 Runtime (included in Windows 11 and up-to-date Windows 10).
-
 ## Features
 
-### Single mode
-
-- Payload types: text, URL (adds `https://` when missing), Wi-Fi (`WIFI:T:…;S:…;P:…;H:…;;`), password (masked field), vCard 3.0 contact, email (`mailto:`), phone, SMS, geo location, calendar event (`VEVENT`), WhatsApp (`wa.me`) and raw text.
+- **Single mode**: text, URL (adds `https://` when missing), Wi-Fi, password (masked field), vCard 3.0 contact, email, phone, SMS, geo location, calendar event, WhatsApp and raw text.
 - Live preview, error correction level L/M/Q/H (M by default), PNG size from 256 to 1024 px.
 - Save as PNG, print, copy the image or the payload to the clipboard.
+- **Batch mode**: one entry per line, or CSV (column 1 = content, column 2 = file name), typed in or imported from a CSV or TXT file; up to 2,000 codes with shared error correction, size (128 to 2048 px) and margin.
+- Batch export: a `QrTools/` folder of PNG files, with an optional ZIP, in the folder you choose.
+- French and English interface, chosen in the app.
+- No account, no telemetry: everything is generated on your PC.
 
-### Batch mode
+## Download
 
-- One entry per line, or CSV (column 1 = content, column 2 = file name).
-- Import a CSV or TXT file, preview the first code, see the entry count.
-- Shared error correction, size (128 to 2048 px) and margin settings.
-- Exports a `QrTools/` folder of PNG files, with an optional ZIP, into the folder you choose.
+Get the latest version from [Releases](https://github.com/Mr-Aurevo-X/QrTools/releases/latest):
 
-## Privacy and updates
+- **`QrTools_<version>_x64-setup.exe`**: the installer. It installs for the current user, without administrator rights, and adds a Start menu shortcut. Uninstall it from Windows Settings › Apps. To update, run the newer installer: your preferences are kept.
+- **`QrTools.exe`**: the same app as a single portable file, with no install.
 
-- QR codes are generated on your computer. Nothing you type is sent anywhere.
-- The only optional network call is an update check at startup against the GitHub Releases API (`api.github.com`). It never blocks the app and can be turned off in **About**.
-- When a newer version exists, a banner offers to open the release page. The app never downloads or installs anything on its own.
-- Updates are not guaranteed: there is no obligation to publish future versions.
+Check the download against the SHA-256 published with the release:
 
-See [PRIVACY.md](PRIVACY.md), [TERMS.md](TERMS.md) and [SECURITY.md](SECURITY.md).
+```powershell
+Get-FileHash .\QrTools_2.2.0_x64-setup.exe -Algorithm SHA256
+```
+
+```bash
+sha256sum QrTools_2.2.0_x64-setup.exe
+```
+
+The binaries are not Authenticode-signed, so Windows SmartScreen may warn about an unknown publisher: choose "More info" › "Run anyway", or build QrTools from source. QrTools needs the Microsoft Edge WebView2 runtime, which Windows 10 and 11 normally include; the installer fetches it if it is missing.
+
+Requirements: Windows 10 or 11, 64-bit.
+
+## Privacy
+
+- No telemetry, no account, no analytics. Nothing you type or import is sent anywhere.
+- The only network request QrTools makes on its own is the optional version check: it reads the latest release from `api.github.com`. Turn it off in **About**; then QrTools makes no network request except the links you click.
+- When a newer version exists, a banner offers to open its release page. The app never downloads or installs anything by itself.
+- Everything stays on this PC: your language and update-check choice in `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` (shared with other Mr-Aurevo-X apps), a skipped version in `%LOCALAPPDATA%\Mr-Aurevo-X\QrTools-settings.json`, the WebView2 cache in `%LOCALAPPDATA%\be.mraurevo.qrtools\`. **About** lists these paths.
+
+Details: [PRIVACY.md](PRIVACY.md).
 
 ## Build from source
 
-QrTools is a [Tauri 2](https://tauri.app) app: a Rust backend (`src-tauri/`, crates `qrcode`, `image`, `zip`, `arboard`) and an HTML/JS interface (`ui/`, bridged by `ui/tauri-bridge.js`).
-
-Prerequisites: Node.js, Rust with the MSVC toolchain, and WebView2.
+QrTools is a [Tauri 2](https://tauri.app) app: a Rust backend in `src-tauri/` and an HTML/JS interface in `ui/`. You need Node.js, stable Rust (MSVC toolchain) and the WebView2 runtime.
 
 ```powershell
-npm install
-npm run desktop   # dev mode: serves ui/ directly with hot reload
+npm ci
+cd src-tauri
+cargo test
+cd ..
+npm run desktop
 ```
 
-Build the NSIS installer:
+Installer (NSIS):
 
 ```powershell
-.\Build.cmd       # or: npx tauri build
+.\Build.cmd
 ```
 
-The installer is written to `src-tauri\target\release\bundle\nsis\`.
+`Build.cmd` runs `npx tauri build`. The installer lands in `src-tauri\target\release\bundle\nsis\`, and `src-tauri\target\release\qrtools.exe` is the portable build. `Lancer.cmd` starts the installed app if present, otherwise the local release build, otherwise dev mode.
 
-`Lancer.cmd` starts the installed app if present, otherwise the local release build, otherwise dev mode.
-
-The files in `ui/vendor/` and `ui/legal/` come from a shared UI kit and legal pack. They are synced by script and should not be edited by hand.
+`ui/vendor/pc-command-kit/` is a copy of the Mr-Aurevo-X UI kit; `ui/legal/` holds the legal texts shown in **About**. More: [RELEASES.md](RELEASES.md), [ISOLATION.md](ISOLATION.md).
 
 ### Legacy Python version
 
-Versions up to 2.0.2 were built with Python, pywebview and PyInstaller. That code (`host/`, `QrTools.spec`, `requirements.txt`) stays in the repository for reference, and its scripts are in `_legacy-python/`. See [docs/tauri-migration.md](docs/tauri-migration.md) for the migration notes.
+Versions up to 2.0.2 were built with Python, pywebview and PyInstaller. That code (`host/`, `QrTools.spec`, `requirements.txt`) and its scripts in `_legacy-python/` are kept for reference only: the current build and installer do not use them, except `host/crypto_donations.json`, which the Rust build embeds. Migration notes: [docs/tauri-migration.md](docs/tauri-migration.md).
+
+## Support the project
+
+If QrTools is useful to you, you can support the author: https://github.com/Mr-Aurevo-X#user-content-support. Donations are voluntary, not a license fee, and buy no support, update or right; see [TERMS.md](TERMS.md).
+
+## Security
+
+Please report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
-This repository is a read-only distribution: pull requests and issues are not accepted. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Support
-
-QrTools is free. Optional tips are welcome:
-
-[![Crypto](https://img.shields.io/badge/Crypto-tips-f7931a?style=for-the-badge&logo=bitcoin&logoColor=050807&labelColor=050807)](https://github.com/Mr-Aurevo-X#user-content-support)
-
-[Discord](https://discord.com/users/406891052516114442) · [Crypto tips](https://github.com/Mr-Aurevo-X#user-content-support)
+Issues are welcome (bugs, ideas); pull requests are not accepted. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Copyright (c) 2026 Mr-Aurevo-X.
+QrTools is free software under the GNU General Public License, version 3 or later: GPL-3.0-or-later, see [LICENSE](LICENSE) (unofficial French summary: [LICENSE.fr.md](LICENSE.fr.md)). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); name and logo in [TRADEMARK.md](TRADEMARK.md).
 
-QrTools is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE): free for personal and other noncommercial use, commercial use requires a separate written agreement.
+Versions 2.1.1 and earlier were released under the PolyForm Noncommercial License 1.0.0 and stay under that licence.
 
-- [LICENSE](LICENSE): full license text (a French informative translation is in [LICENSE.fr.md](LICENSE.fr.md))
-- [NOTICE](NOTICE): required notice and third-party credits
-- [TRADEMARK.md](TRADEMARK.md): the QrTools and Mr-Aurevo-X names and logos are not licensed
+QrTools is provided as is, without warranty of any kind.
+
+---
+
+https://mr-aurevo-x.github.io
