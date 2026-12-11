@@ -2,12 +2,7 @@
 # Copyright (C) 2026 Mr-Aurevo-X
 # Author: Mr-Aurevo-X | https://github.com/Mr-Aurevo-X
 
-"""QrTools — générateur de QR codes multi-payloads (100 % local).
-
-© 2026 Mr-Aurevo-X · QrTools · 100% local · free · updates not guaranteed
-All rights reserved. Redistribution / reverse engineering without written consent forbidden.
-"""
-# © 2026 Mr-Aurevo-X · QrTools · 100% local · free · updates not guaranteed
+"""QrTools — générateur de QR codes multi-payloads (100 % local)."""
 from __future__ import annotations
 
 import base64
@@ -173,7 +168,6 @@ def _format_ics_dt(value: str, all_day: bool = False) -> str:
 
 
 def build_payload(mode: str, fields: dict[str, Any] | None = None) -> dict[str, Any]:
-    # © 2026 Mr-Aurevo-X · QrTools · payload builders · 100% local
     mode = (mode or "text").strip().lower()
     f = fields if isinstance(fields, dict) else {}
 
@@ -304,7 +298,6 @@ def render_qr_png(
     size: int = 512,
     border: int = 2,
 ) -> dict[str, Any]:
-    # © 2026 Mr-Aurevo-X · QrTools · PNG render · free · updates not guaranteed
     payload = str(payload or "")
     if not payload:
         return {"ok": False, "error": "Empty payload"}
@@ -395,7 +388,7 @@ def render_qr_png_bytes(payload: str, ecc: str, size: int, border: int) -> bytes
 
 
 class Api(WindowChromeMixin):
-    """JS bridge — © 2026 Mr-Aurevo-X · QrTools · all rights reserved."""
+    """JS bridge."""
 
     def __init__(self) -> None:
         self._window = None
@@ -558,7 +551,6 @@ class Api(WindowChromeMixin):
             return {"ok": False, "error": str(exc)}
 
     def copy_image(self) -> dict:
-        # © 2026 Mr-Aurevo-X · QrTools · clipboard image helper
         if not self._last_png:
             return {"ok": False, "error": "No QR generated yet"}
         try:
@@ -599,7 +591,6 @@ class Api(WindowChromeMixin):
                 return {"ok": False, "error": str(exc)}
 
     def print_image(self) -> dict:
-        # © 2026 Mr-Aurevo-X · QrTools · direct print via Windows shell
         if not self._last_png:
             return {"ok": False, "error": "No QR generated yet"}
         try:
@@ -778,7 +769,6 @@ class Api(WindowChromeMixin):
 
 
 def main() -> None:
-    # © 2026 Mr-Aurevo-X · QrTools · windowed host entry
     ui = ui_dir()
     index = ui / "index.html"
     if not index.is_file():
@@ -797,5 +787,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    # © 2026 Mr-Aurevo-X · QrTools · 100% local · free · updates not guaranteed
     main()

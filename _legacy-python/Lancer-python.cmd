@@ -3,7 +3,7 @@
 :: Author: Mr-Aurevo-X
 
 @echo off
-REM (c) 2026 Mr-Aurevo-X / QrTools / LEGACY launcher (pywebview), kept for comparison.
+REM QrTools: LEGACY launcher (pywebview), kept for comparison.
 cd /d "%~dp0.."
 if exist "QrTools.exe" (
   start "" /D "%CD%" "%CD%\QrTools.exe"

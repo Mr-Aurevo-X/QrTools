@@ -10,7 +10,7 @@
 
 ## Stratégie
 
-L'UI (`ui/`) appelle `window.pywebview.api.<méthode>()` partout, y compris dans des fichiers synchronisés depuis `02_Shared_Infrastructure`. Pour ne rien réécrire, un seul fichier neuf `ui/tauri-bridge.js` (chargé en premier) recrée `window.pywebview.api` en appelant des commandes Rust via `window.__TAURI__.core.invoke`, puis émet `pywebviewready`. Pas de bundler : `frontendDist` = `../ui`.
+L'UI (`ui/`) appelle `window.pywebview.api.<méthode>()` partout, y compris dans les fichiers du kit UI (`ui/vendor/pc-command-kit/`). Pour ne rien réécrire, un seul fichier neuf `ui/tauri-bridge.js` (chargé en premier) recrée `window.pywebview.api` en appelant des commandes Rust via `window.__TAURI__.core.invoke`, puis émet `pywebviewready`. Pas de bundler : `frontendDist` = `../ui`.
 
 Le rendu QR reste côté Rust (crate `qrcode` + `image`) : même contrat (`dataUrl`, `pngBase64`), et le lot écrit les fichiers et le ZIP directement sur disque.
 

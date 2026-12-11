@@ -3,7 +3,6 @@
 :: Author: Mr-Aurevo-X
 
 @echo off
-REM (c) 2026 Mr-Aurevo-X / QrTools / 100% local / free / updates not guaranteed
 REM Order: installed app (NSIS, per-user) > local release build > dev mode (npm run desktop).
 REM Old Python launcher: _legacy-python\Lancer-python.cmd
 cd /d "%~dp0"

@@ -4,7 +4,6 @@
  * Author: Mr-Aurevo-X | https://github.com/Mr-Aurevo-X
  *
  * Optional support URLs (not a license fee). Forks must strip branding (TRADEMARK.md).
- * Fiat (PayPal / Revolut) removed — crypto tips use MrAurevoXCrypto / bridge copy APIs.
  */
 (function (global) {
   "use strict";

@@ -5,7 +5,6 @@
  */
 /**
  * QrTools — Lot (batch) panel
- * © 2026 Mr-Aurevo-X · QrTools
  */
 (() => {
   "use strict";

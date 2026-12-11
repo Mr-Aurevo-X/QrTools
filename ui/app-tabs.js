@@ -5,7 +5,6 @@
  */
 /**
  * QrTools — top-level Simple | Lot tabs
- * © 2026 Mr-Aurevo-X · QrTools
  */
 (() => {
   "use strict";

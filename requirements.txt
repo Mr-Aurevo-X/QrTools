@@ -1,4 +1,4 @@
-# © 2026 Mr-Aurevo-X · QrMake · 100% local · free · updates not guaranteed
+# QrTools legacy Python host (pywebview)
 pywebview>=5.0
 qrcode[pil]>=7.4
 Pillow>=10.0

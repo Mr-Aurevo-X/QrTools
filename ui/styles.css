@@ -3,7 +3,6 @@
  * Copyright (C) 2026 Mr-Aurevo-X
  * Author: Mr-Aurevo-X | https://github.com/Mr-Aurevo-X
  */
-/* © 2026 Mr-Aurevo-X · QrMake · 100% local · free · updates not guaranteed */
 .mode-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -342,7 +341,7 @@ select option, select optgroup {
   line-height: 1.35;
 }
 
-/* ruleshub — langSwitch + about toggle/legal */
+/* Language switch, About toggle and legal panel */
 .hub-lang-switch {
   display: grid;
   grid-template-columns: 1fr 1fr;

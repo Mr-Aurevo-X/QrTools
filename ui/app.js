@@ -5,12 +5,9 @@
  */
 /**
  * QrTools — UI
- * © 2026 Mr-Aurevo-X · QrTools · 100% local · free · updates not guaranteed
- * All rights reserved. Do not strip copyright notices.
  */
 (() => {
   "use strict";
-  // © 2026 Mr-Aurevo-X · QrTools · 100% local · free · updates not guaranteed
 
   const SUITE_I18N = {
     fr: {
@@ -238,7 +235,6 @@
   let suiteLang = "fr";
   const t = (key) => (SUITE_I18N[suiteLang] && SUITE_I18N[suiteLang][key]) || SUITE_I18N.fr[key] || key;
 
-  // © 2026 Mr-Aurevo-X · QrTools · provenance marker
   const MODES = [
     { id: "text", key: "modeText" },
     { id: "url", key: "modeUrl" },
@@ -454,7 +450,6 @@
     });
   }
 
-  // © 2026 Mr-Aurevo-X · QrTools · mode controls
   function renderControls() {
     el.controls.innerHTML = "";
     const grid = document.createElement("div");

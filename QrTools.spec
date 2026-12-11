@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Mr-Aurevo-X
-# QrTools (legacy Python build): 100% local, free, updates not guaranteed.
+# QrTools legacy Python build (PyInstaller).
 
 a = Analysis(
     ['host\\host.py'],
