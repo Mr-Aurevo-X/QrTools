@@ -1,6 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
-# Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
-# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
 # QrTools (legacy Python build): 100% local, free, updates not guaranteed.
 
 a = Analysis(

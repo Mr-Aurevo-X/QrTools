@@ -1,25 +1,21 @@
-Required Notice: Copyright (c) 2026 Mr-Aurevo-X. https://github.com/Mr-Aurevo-X
+QrTools
+Copyright (C) 2026 Mr-Aurevo-X
+https://github.com/Mr-Aurevo-X/QrTools
 
-Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version.
 
-This software is licensed under the PolyForm Noncommercial License 1.0.0.
-See the LICENSE file for the full terms.
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-Third-party components
-----------------------
+You should have received a copy of the GNU General Public License along with
+this program (file LICENSE). If not, see <https://www.gnu.org/licenses/>.
 
-QrTools bundles or links the following third-party components. Each one
-remains under its own upstream license; nothing in this NOTICE changes it.
+Releases published before version 2.2.0 remain under their original license
+(PolyForm Noncommercial 1.0.0).
 
-- Tauri 2 (tauri, tauri-runtime, tauri-plugin-dialog, tauri-plugin-opener)
-  — MIT or Apache-2.0
-- qrcode, image, zip, arboard, base64, serde, serde_json (Rust crates)
-  — MIT and/or Apache-2.0 (see each crate)
-- windows-sys — MIT or Apache-2.0
-- Microsoft Edge WebView2 Runtime — Microsoft license, installed with Windows
-- Outfit font — SIL Open Font License 1.1
-- JetBrains Mono font — SIL Open Font License 1.1
-
-The legacy Python version (folder host/, not shipped in the installer) uses
-Python (PSF License), pywebview (BSD-3-Clause), qrcode (BSD), Pillow (MIT-CMU)
-and PyInstaller (GPL-2.0 with bootloader exception).
+Third-party components keep their own licenses: see THIRD_PARTY_NOTICES.md.
+The names "Mr-Aurevo-X" and "QrTools" and the app icons: see TRADEMARK.md.

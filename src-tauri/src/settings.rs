@@ -1,5 +1,5 @@
-// Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
-// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 //! Shared suite settings (%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json) + legacy QrTools-settings.json.
 
 use serde_json::{Map, Value};

@@ -1,5 +1,5 @@
-// Copyright (c) 2026 Mr-Aurevo-X. All rights reserved.
-// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mr-Aurevo-X
 // Author: Mr-Aurevo-X | https://github.com/Mr-Aurevo-X
 //! QrTools host (Tauri) — same contract as the former pywebview `Api` (host/host.py).
 //! ui/tauri-bridge.js maps `window.pywebview.api.<name>(...)` to these commands.

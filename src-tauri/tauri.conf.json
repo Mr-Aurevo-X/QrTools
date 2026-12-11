@@ -36,8 +36,17 @@
       "icons/icon.ico"
     ],
     "publisher": "Mr-Aurevo-X",
-    "copyright": "© 2026 Mr-Aurevo-X",
-    "shortDescription": "Générateur local de QR codes",
+    "copyright": "Copyright (C) 2026 Mr-Aurevo-X",
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "../LICENSE",
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../NOTICE": "NOTICE",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+      "../TRADEMARK.md": "TRADEMARK.md"
+    },
+    "shortDescription": "Local QR code generator",
+    "longDescription": "QrTools: local multi-payload QR code generator by Mr-Aurevo-X. Free software under GPL-3.0-or-later, source code at https://github.com/Mr-Aurevo-X/QrTools.",
     "windows": {
       "nsis": {
         "installerIcon": "icons/icon.ico",

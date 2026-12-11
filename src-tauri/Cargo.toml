@@ -3,7 +3,9 @@ name = "qrtools"
 version = "2.1.1"
 description = "QrTools, local multi-payload QR code generator"
 authors = ["Mr-Aurevo-X"]
-license = "PolyForm-Noncommercial-1.0.0"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/Mr-Aurevo-X/QrTools"
+homepage = "https://mr-aurevo-x.github.io"
 edition = "2021"
 rust-version = "1.92"
 
