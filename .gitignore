@@ -14,3 +14,8 @@ _qrtools_update_finish.cmd
 # Optional local secrets
 .env
 .env.*
+
+# Tauri
+node_modules/
+src-tauri/target/
+src-tauri/gen/
