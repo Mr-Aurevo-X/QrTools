@@ -1,15 +1,21 @@
 # Release channels
 
-Official hub / suite binaries ship through GitHub Releases:
+QrTools ships through the GitHub Releases of this repository:
 
-**https://github.com/Mr-Aurevo-X/MrAurevoX-Launcher**  
-(also `Mr-Aurevo-X/PCCommand-Releases` — same channel)
+**https://github.com/Mr-Aurevo-X/QrTools/releases**
 
-Packs are **`Launch-Hub-*.zip` per hub**. There is no monolithic `Hubs.zip`.
+Each release carries:
+
+| Asset | What it is |
+|:--|:--|
+| `QrTools_<version>_x64-setup.exe` | **Recommended.** NSIS installer: per-user install (no admin), Start-menu shortcut, uninstaller. |
+| `QrTools.exe` | Portable build of the same version (no install), also kept so that older QrTools versions (≤ 2.0.2), whose update check looks for this file name, are told a new version exists. |
+
+Updates are never downloaded by the app: when the optional version check finds a newer release, it only offers to open the release page.
 
 ## Stable
 
-Production tags on the default branch. GitHub “Latest” non-prerelease. Use this unless you are testing.
+Production tags (`vX.Y.Z`) on the default branch. GitHub "Latest" non-prerelease. Use this unless you are testing.
 
 ## Beta
 
@@ -21,4 +27,4 @@ Convention only: `nightly-YYYYMMDD`. No public automated nightly pipeline in thi
 
 ## Isolation
 
-Pin Python dependencies (`requirements.txt` with `==`) and run under Windows Sandbox when you want the build to outlive host OS churn. See `ISOLATION.md`.
+Keep the installer of a known-good version and use Windows Sandbox when you want the app to outlive host OS churn. See `ISOLATION.md`.

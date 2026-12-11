@@ -9,7 +9,7 @@ Sans collecte ni transmission vers un serveur Mr-Aurevo-X, les droits RGPD qui s
 
 2. Architecture local-first
 Génération de QR codes (simple et lot) en local.
-Exécution locale (Python + WebView2). Préférences partagées possibles : %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json. Aucun envoi de payload QR vers un serveur Mr-Aurevo-X.
+Exécution locale (Tauri + WebView2). Préférences partagées possibles : %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json. Aucun envoi de payload QR vers un serveur Mr-Aurevo-X.
 
 3. Exceptions réseau (pas de télémétrie éditeur)
 - Vérif. optionnelle GitHub Latest (toggle dans À propos) — lecture seule, pas de téléchargement.
