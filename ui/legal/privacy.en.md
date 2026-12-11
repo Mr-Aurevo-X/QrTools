@@ -9,14 +9,14 @@ Because the publisher does not gather or transmit personal data to any Mr-Aurevo
 
 2. Local-first architecture
 Local QR code generation (simple and batch).
-Local execution (Python + WebView2). Shared prefs may live in %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json. QR payloads are not sent to any Mr-Aurevo-X server.
+Local execution (Tauri + WebView2). Shared prefs may live in %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json. QR payloads are not sent to any Mr-Aurevo-X server.
 
 3. Network exceptions (not publisher telemetry)
 - Optional GitHub Latest check (About toggle) — read-only, no download.
-- Discord / dons crypto buttons: those operators’ sites.
+- Discord / crypto tip buttons: those operators’ sites.
 
 4. Support links
-Opening Discord / dons crypto leaves the app. Those services’ privacy policies apply.
+Opening Discord / crypto tips leaves the app. Those services’ privacy policies apply.
 
 5. Contact
 GitHub: https://github.com/Mr-Aurevo-X/QrTools
