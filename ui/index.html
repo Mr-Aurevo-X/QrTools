@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- © 2026 Mr-Aurevo-X · QrTools · 100% local · free · updates not guaranteed -->
   <meta name="author" content="Mr-Aurevo-X" />
-  <meta name="copyright" content="Copyright © 2026 Mr-Aurevo-X. All rights reserved." />
+  <meta name="copyright" content="Copyright (C) 2026 Mr-Aurevo-X. GPL-3.0-or-later." />
   <title>QrTools — Mr-Aurevo-X</title>
   <link rel="stylesheet" href="vendor/pc-command-kit/tokens/kit.css" />
   <link rel="stylesheet" href="vendor/pc-command-kit/components/embed.css" />
@@ -94,7 +94,7 @@
             <p class="privacy-note" id="privacyNote" data-i18n="privacy">
         Détail légal, chemins locaux et options réseau : À propos.
       </p>
-      <p class="copyright" data-i18n="copyright">Copyright © 2026 Mr-Aurevo-X — tous droits réservés</p>
+      <p class="copyright" data-i18n="copyright">Copyright (C) 2026 Mr-Aurevo-X — logiciel libre, GPL-3.0-or-later</p>
       <div class="hub-support" aria-label="Soutien optionnel">
         <p class="hub-support-note" data-i18n="supportNote">Si le boulot te plaît, un café — sinon profite.</p>
         <div class="hub-support-links">
@@ -226,13 +226,13 @@
   <dialog class="about-dialog" id="aboutDialog">
     <form method="dialog" class="about-card">
       <h3 data-i18n="aboutTitle">À propos — QrTools</h3>
-      <p data-i18n="aboutBody">Générateur de QR codes Mr-Aurevo-X. 100% gratuit, 100% local. Mise à jour non garantie (pas d’obligation). L’app peut vérifier GitHub Releases et proposer une mise à jour des sources (git pull / zip).</p>
+      <p data-i18n="aboutBody">Générateur de QR codes Mr-Aurevo-X. 100% gratuit, 100% local. Mise à jour non garantie (pas d’obligation). L’app peut vérifier GitHub Releases et proposer d’ouvrir la page de la nouvelle version.</p>
             <ul>
         <li data-i18n="legalFree">100% gratuit</li>
         <li data-i18n="legalLocal">100% sans télémétrie — seule connexion : vérif. versions</li>
       </ul>
-      <p class="copyright" data-i18n="copyright">Copyright © 2026 Mr-Aurevo-X — tous droits réservés</p>
-      <p class="about-note" data-i18n="aboutRights">Redistribution, reverse engineering ou suppression du copyright interdits sans accord écrit.</p>
+      <p class="copyright" data-i18n="copyright">Copyright (C) 2026 Mr-Aurevo-X — logiciel libre, GPL-3.0-or-later</p>
+      <p class="about-note" data-i18n="aboutRights">Logiciel libre : vous pouvez l’utiliser, l’étudier, le modifier et le redistribuer selon la licence GPL-3.0-or-later. Fourni en l’état, sans aucune garantie.</p>
       <p class="about-version" id="aboutVersion" data-i18n-prefix="aboutVersion">Version —</p>
       <label class="about-toggle">
         <input type="checkbox" id="chkGithubUpdates" checked />
@@ -241,7 +241,7 @@
       <p class="about-note" id="aboutUpdateHint" data-i18n="aboutHintOn">Quand activé : un appel API GitHub au démarrage (lecture seule, pas de téléchargement).</p>
 
       <div class="about-repo" aria-label="Dépôt GitHub">
-        <label class="about-repo-label" for="aboutRepoUrl" data-i18n="aboutRepoLabel">Repo GitHub (releases)</label>
+        <label class="about-repo-label" for="aboutRepoUrl" data-i18n="aboutRepoLabel">Code source et versions (GitHub)</label>
         <div class="about-repo-row">
           <input type="text" id="aboutRepoUrl" class="about-repo-input" readonly
             value="https://github.com/Mr-Aurevo-X/QrTools" spellcheck="false" />

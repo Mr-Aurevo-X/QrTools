@@ -15,7 +15,7 @@
   const SUITE_I18N = {
     fr: {
       tagline: "QR · multi-payloads",
-      copyright: "Copyright © 2026 Mr-Aurevo-X — tous droits réservés",
+      copyright: "Copyright (C) 2026 Mr-Aurevo-X — logiciel libre, GPL-3.0-or-later",
       title: "QrTools",
       subtitle: "Aperçu live · ECC · PNG",
       featuresTitle: "Fonctions",
@@ -30,11 +30,11 @@
         "100% sans télémétrie — seule connexion : vérif. versions",
       aboutTitle: "À propos — QrTools",
       aboutBody:
-        "Générateur de QR codes Mr-Aurevo-X. 100% gratuit, 100% local. Mise à jour non garantie (pas d’obligation). L’app peut vérifier GitHub Releases et proposer une mise à jour des sources (git pull / zip).",
+        "Générateur de QR codes Mr-Aurevo-X. 100% gratuit, 100% local. Mise à jour non garantie (pas d’obligation). L’app peut vérifier GitHub Releases et proposer d’ouvrir la page de la nouvelle version.",
       aboutRights:
-        "Redistribution, reverse engineering ou suppression du copyright interdits sans accord écrit.",
+        "Logiciel libre : vous pouvez l’utiliser, l’étudier, le modifier et le redistribuer selon la licence GPL-3.0-or-later. Fourni en l’état, sans aucune garantie.",
       btnAbout: "À propos",
-      aboutRepoLabel: "Repo GitHub (releases)",
+      aboutRepoLabel: "Code source et versions (GitHub)",
       btnCopyRepo: "Copier",
       aboutCopied: "Lien copié.",
 
@@ -125,7 +125,7 @@
     },
     en: {
       tagline: "QR · multi-payloads",
-      copyright: "Copyright © 2026 Mr-Aurevo-X — all rights reserved",
+      copyright: "Copyright (C) 2026 Mr-Aurevo-X — free software, GPL-3.0-or-later",
       title: "QrTools",
       subtitle: "Live preview · ECC · PNG",
       featuresTitle: "Features",
@@ -140,11 +140,11 @@
         "100% no telemetry — only network: version check",
       aboutTitle: "About — QrTools",
       aboutBody:
-        "Mr-Aurevo-X QR generator. 100% free, 100% local. Updates not guaranteed (no obligation). The app can check GitHub Releases and offer a source update (git pull / zip).",
+        "Mr-Aurevo-X QR generator. 100% free, 100% local. Updates not guaranteed (no obligation). The app can check GitHub Releases and offer to open the new release page.",
       aboutRights:
-        "Redistribution, reverse engineering, or stripping copyright is forbidden without written consent.",
+        "Free software: you may use, study, change and share it under GPL-3.0-or-later. Provided as is, without warranty of any kind.",
       btnAbout: "About",
-      aboutRepoLabel: "GitHub repo (releases)",
+      aboutRepoLabel: "Source code and releases (GitHub)",
       btnCopyRepo: "Copy",
       aboutCopied: "Link copied.",
 

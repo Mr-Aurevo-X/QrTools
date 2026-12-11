@@ -1,23 +1,29 @@
-Privacy Policy / GDPR — QrTools
+Privacy — QrTools
+
 Publisher: Mr-Aurevo-X · Product: QrTools
-Copyright © 2026 Mr-Aurevo-X. All rights reserved.
 
-1. Publisher collection: none
-Mr-Aurevo-X does not collect personal data on its servers. No analytics tracker, no crash telemetry, no user account.
+QrTools generates QR codes on your computer. No account, no analytics, no telemetry, no crash reporting. Mr-Aurevo-X runs no server and receives nothing from the app.
 
-Because the publisher does not gather or transmit personal data to any Mr-Aurevo-X server, GDPR rights that assume a publisher-side filing do not apply. You may uninstall and delete local settings anytime.
+1. Network
+One automatic request, and only if "Check for new versions on GitHub" is on in About (on by default): shortly after start-up, GET https://api.github.com/repos/Mr-Aurevo-X/QrTools/releases/latest. GitHub (Microsoft) receives your IP address and the usual headers of the WebView2 engine (user agent, language). Nothing you typed, no identifier.
+Turn the option off in About: QrTools then makes no network request on its own.
+The texts you type, the files you import and the QR codes you make are never sent anywhere.
+Links you click open in your browser under those sites' own policies: "Open on GitHub" (github.com), "Discord" (discord.com). "Crypto tips" opens nothing: the address you choose is copied to the clipboard.
 
-2. Local-first architecture
-Local QR code generation (simple and batch).
-Local execution (Tauri + WebView2). Shared prefs may live in %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json. QR payloads are not sent to any Mr-Aurevo-X server.
+2. What is stored on this PC
+- Language and update-check choice (file shared with other Mr-Aurevo-X apps; QrTools also reads the accent colour and theme from it): %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json
+- Version skipped in the update banner: %LOCALAPPDATA%\Mr-Aurevo-X\QrTools-settings.json
+- WebView2 engine cache: %LOCALAPPDATA%\be.mraurevo.qrtools\
+- Image sent to the printer by "Print": %TEMP%\QrTools_<number>.png
+- Exported PNG and ZIP files: the file or folder you choose
+- Copied text, image or address: the Windows clipboard
+QrTools keeps no history of the codes you generate. The "Local paths" section of About lists these places.
 
-3. Network exceptions (not publisher telemetry)
-- Optional GitHub Latest check (About toggle) — read-only, no download.
-- Discord / crypto tip buttons: those operators’ sites.
+3. Erase everything
+1) Uninstall QrTools (Windows Settings › Apps) or delete the portable QrTools.exe.
+2) Delete %LOCALAPPDATA%\be.mraurevo.qrtools\ and %LOCALAPPDATA%\Mr-Aurevo-X\QrTools-settings.json.
+3) Delete %LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json only if no other Mr-Aurevo-X app still uses it.
+4) Delete the QrTools_*.png files in %TEMP% and your exports.
 
-4. Support links
-Opening Discord / crypto tips leaves the app. Those services’ privacy policies apply.
-
-5. Contact
-GitHub: https://github.com/Mr-Aurevo-X/QrTools
-Discord (optional): https://discord.com/users/406891052516114442
+4. Contact
+https://github.com/Mr-Aurevo-X/QrTools/issues (public); security problems: SECURITY.md (private).
