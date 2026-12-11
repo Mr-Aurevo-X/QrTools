@@ -30,7 +30,9 @@ pub fn render_png(payload: &str, ecc: &str, size: u32, border: u32) -> Result<Re
     let width = code.width() as u32;
     let colors = code.to_colors();
     let total = width + 2 * border;
-    // Nearest-neighbour scale of the module grid (incl. quiet zone) to size×size.
+    // Nearest-neighbour scale of the module grid (incl. quiet zone) to size×size:
+    // every module stays a crisp square, never a blurred dot, so cheap phone
+    // cameras still read the code from a printout.
     let img = GrayImage::from_fn(size, size, |px, py| {
         let mx = (px as u64 * total as u64 / size as u64) as u32;
         let my = (py as u64 * total as u64 / size as u64) as u32;
