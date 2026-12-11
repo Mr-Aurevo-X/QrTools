@@ -1,0 +1,16 @@
+# Changelog
+
+## 2.2.0
+
+- License changed to GPL-3.0-or-later. Versions 2.1.1 and earlier stay under the PolyForm Noncommercial License 1.0.0.
+- New legal files: `SECURITY.md` (private vulnerability reporting), `THIRD_PARTY_NOTICES.md`, `LICENSE.fr.md` (unofficial French summary), rewritten `TERMS.md`, `PRIVACY.md`, `TRADEMARK.md` and `NOTICE`. The installer shows the GPL and ships `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md` and `TRADEMARK.md`.
+- About: source code link, GPL notice and "provided as is, without warranty"; the local paths list now includes the WebView2 cache folder.
+- Crypto tips window: donation terms shown (voluntary, not a license fee, no refund, check address and network); XRP marked "no destination tag", XLM "no memo".
+- Fix: the Discord and crypto tips buttons opened their target twice per click.
+- Dependencies: `zip` updated to 9.9 for RustSec advisories.
+- Issues are welcome; pull requests are not accepted (issue templates added, the auto-close workflow removed).
+- The build script no longer syncs the UI kit from a folder outside the repository.
+
+## 2.1.1 and earlier
+
+See the [GitHub Releases](https://github.com/Mr-Aurevo-X/QrTools/releases).
