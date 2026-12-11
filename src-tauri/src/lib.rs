@@ -283,6 +283,9 @@ fn preview(
     json!({"ok": true, "count": count, "truncated": count >= batch::MAX_ROWS, "sample": sample, "previewUrl": preview_url})
 }
 
+// Each argument is a named field of the IPC call in ui/tauri-bridge.js: grouping
+// them in a struct would change the command contract.
+#[allow(clippy::too_many_arguments)]
 #[tauri::command]
 async fn generate_batch(
     app: AppHandle,
