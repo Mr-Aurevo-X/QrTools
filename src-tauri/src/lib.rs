@@ -620,7 +620,7 @@ fn open_release_page(app: AppHandle, url: Option<String>) -> Value {
 }
 
 #[tauri::command]
-fn get_about_local_paths() -> Value {
+fn get_about_local_paths(app: AppHandle) -> Value {
     let mut entries = Vec::new();
     if let Some(dir) = std::env::current_exe()
         .ok()
@@ -651,6 +651,16 @@ fn get_about_local_paths() -> Value {
         "hint": "user-settings.json partagé (checkGithubUpdates) — à garder si d’autres apps restent.",
         "hintEn": "Shared user-settings.json (checkGithubUpdates) — keep if other apps remain.",
     }));
+    if let Ok(dir) = app.path().app_local_data_dir() {
+        entries.push(json!({
+            "id": "webview",
+            "label": "Cache WebView2",
+            "labelEn": "WebView2 cache",
+            "path": dir.to_string_lossy(),
+            "hint": "Cache du moteur d’affichage (aucune donnée saisie) — supprimable après désinstallation.",
+            "hintEn": "Display engine cache (nothing you typed) — safe to delete after uninstalling.",
+        }));
+    }
     json!({"ok": true, "paths": entries})
 }
 
