@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mr-Aurevo-X
+name: Bug report
+description: Something in QrTools does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+        **Security problem?** Do not use this form: see SECURITY.md (private reporting).
+        Please do not paste Wi-Fi passwords or other private content you encoded.
+  - type: input
+    id: version
+    attributes:
+      label: QrTools version
+      description: Shown in About.
+      placeholder: "2.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Build
+      options:
+        - Installer (QrTools_<version>_x64-setup.exe)
+        - Portable (QrTools.exe)
+        - Built from source
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Simple tab, payload type ...
+        2. Fill in ...
+        3. Click ...
+  - type: textarea
+    id: extra
+    attributes:
+      label: Error message or screenshot
+      description: The message shown in the status line, if any.
