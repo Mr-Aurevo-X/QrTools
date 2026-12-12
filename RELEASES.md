@@ -8,8 +8,9 @@ Each release carries:
 
 | Asset | What it is |
 |:--|:--|
-| `QrTools_<version>_x64-setup.exe` | **Recommended.** NSIS installer: per-user install (no admin), Start-menu shortcut, uninstaller. |
-| `QrTools.exe` | Portable build of the same version (no install), also kept so that older QrTools versions (≤ 2.0.2), whose update check looks for this file name, are told a new version exists. |
+| `QrTools_<version>_x64-setup.exe` | NSIS installer: per-user install (no admin), Start-menu shortcut, uninstaller. |
+
+Release 2.2.0 only also carries `QrTools_2.2.0_x64-setup.zip`, a zip that holds the same installer. It lets QrTools 2.0.2 and earlier, whose update check looks for `QrTools.exe` or a `.zip`, see that a new version exists. It will not be attached to later releases.
 
 Updates are never downloaded by the app: when the optional version check finds a newer release, it only offers to open the release page.
 

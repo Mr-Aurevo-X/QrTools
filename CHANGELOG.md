@@ -12,6 +12,7 @@
 - Issues are welcome; pull requests are not accepted (issue templates added, the auto-close workflow removed).
 - The build script no longer syncs the UI kit from a folder outside the repository.
 - The build script remaps source paths, so the binary no longer contains the builder's user folder.
+- Releases now ship the installer only: the portable `QrTools.exe` is no longer published. For 2.2.0 only, a zip holding the installer is attached so that 2.0.2 and earlier can see the update.
 
 ## 2.1.1 and earlier
 
