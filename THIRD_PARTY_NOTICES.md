@@ -1,4 +1,4 @@
-# Third-party notices — QrTools
+# Third-party notices â€” QrTools
 
 QrTools is licensed under GPL-3.0-or-later (see `LICENSE`). It is built from
 third-party components that keep their own licenses. All of them are compatible
