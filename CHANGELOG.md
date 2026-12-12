@@ -11,6 +11,7 @@
 - Dependencies: `zip` updated to 9.9 for RustSec advisories.
 - Issues are welcome; pull requests are not accepted (issue templates added, the auto-close workflow removed).
 - The build script no longer syncs the UI kit from a folder outside the repository.
+- The build script remaps source paths, so the binary no longer contains the builder's user folder.
 
 ## 2.1.1 and earlier
 

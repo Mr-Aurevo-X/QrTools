@@ -67,7 +67,7 @@ Installer (NSIS):
 .\Build.cmd
 ```
 
-`Build.cmd` runs `npx tauri build`. The installer lands in `src-tauri\target\release\bundle\nsis\`, and `src-tauri\target\release\qrtools.exe` is the portable build. `Lancer.cmd` starts the installed app if present, otherwise the local release build, otherwise dev mode.
+`Build.cmd` runs `npx tauri build` with `--remap-path-prefix`, so the binary does not carry the builder's user folder. The installer lands in `src-tauri\target\release\bundle\nsis\`, and `src-tauri\target\release\qrtools.exe` is the portable build. `Lancer.cmd` starts the installed app if present, otherwise the local release build, otherwise dev mode.
 
 `ui/vendor/pc-command-kit/` is a copy of the Mr-Aurevo-X UI kit; `ui/legal/` holds the legal texts shown in **About**. More: [RELEASES.md](RELEASES.md), [ISOLATION.md](ISOLATION.md).
 
