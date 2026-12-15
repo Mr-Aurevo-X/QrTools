@@ -9,10 +9,22 @@ Each release carries:
 | Asset | What it is |
 |:--|:--|
 | `QrTools_<version>_x64-setup.exe` | NSIS installer: per-user install (no admin), Start-menu shortcut, uninstaller. |
+| `SHA256SUMS.txt` | The SHA-256 checksum of every other file of the release. |
 
 Release 2.2.0 only also carries `QrTools_2.2.0_x64-setup.zip`, a zip that holds the same installer. It lets QrTools 2.0.2 and earlier, whose update check looks for `QrTools.exe` or a `.zip`, see that a new version exists. It will not be attached to later releases.
 
 Updates are never downloaded by the app: when the optional version check finds a newer release, it only offers to open the release page.
+
+## Checking a download
+
+Compare the installer's checksum with its line in `SHA256SUMS.txt`:
+
+```powershell
+Get-FileHash .\<installer>.exe -Algorithm SHA256
+```
+
+The two values must match. If they do not, delete the file and download it again from the release
+page.
 
 ## Stable
 
