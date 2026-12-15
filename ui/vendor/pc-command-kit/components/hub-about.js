@@ -1,6 +1,6 @@
 /**
- * SPDX-License-Identifier: GPL-3.0-or-later
  * Copyright (C) 2026 Mr-Aurevo-X
+ * SPDX-License-Identifier: GPL-3.0-or-later
  * Author: Mr-Aurevo-X | https://github.com/Mr-Aurevo-X
  */
 /**
@@ -122,8 +122,8 @@
       ${legalBtns}
     </div>
     <pre class="about-legal-body" id="aboutLegalBody" hidden></pre>
-    <p class="copyright">Copyright (C) 2026 Mr-Aurevo-X — logiciel libre, GPL-3.0-or-later</p>
-    <p class="about-note">Logiciel libre : vous pouvez l’utiliser, l’étudier, le modifier et le redistribuer selon la licence GPL-3.0-or-later. Fourni en l’état, sans aucune garantie.</p>
+    <p class="copyright">Copyright (C) 2026 Mr-Aurevo-X — logiciel libre, licence GNU GPL v3 ou ultérieure (GPL-3.0-or-later)</p>
+    <p class="about-note">Fourni « tel quel », sans aucune garantie.</p>
     <button type="submit" class="btn accent">Fermer</button>
   </form>
 </dialog>`;
