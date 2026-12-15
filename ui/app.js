@@ -11,7 +11,7 @@
 
   const SUITE_I18N = {
     fr: {
-      tagline: "QR · multi-payloads",
+      tagline: "QR · multi-contenus",
       copyright: "Copyright (C) 2026 Mr-Aurevo-X — logiciel libre, GPL-3.0-or-later",
       title: "QrTools",
       subtitle: "Aperçu live · ECC · PNG",
@@ -19,11 +19,8 @@
       features:
         "Texte, URL, Wi‑Fi, contact, email, tel, SMS, geo, événement, WhatsApp, brut — aperçu live, PNG local.",
       privacy: "Détail légal, chemins locaux et options réseau : À propos.",
-      badgeFree: "100% gratuit",
       legalFree: "100% gratuit",
       legalLocal:
-        "100% sans télémétrie — seule connexion : vérif. versions",
-      legalUpdates:
         "100% sans télémétrie — seule connexion : vérif. versions",
       aboutTitle: "À propos — QrTools",
       aboutBody:
@@ -142,11 +139,8 @@
       features:
         "Text, URL, Wi‑Fi, contact, email, tel, SMS, geo, event, WhatsApp, raw — live preview, local PNG.",
       privacy: "Legal details, local paths and network options: About.",
-      badgeFree: "100% free",
       legalFree: "100% free",
       legalLocal:
-        "100% no telemetry — only network: version check",
-      legalUpdates:
         "100% no telemetry — only network: version check",
       aboutTitle: "About — QrTools",
       aboutBody:
@@ -174,7 +168,7 @@
       winCloseLabel: "close",
       qrPreviewAlt: "QR code preview",
       aboutRepoAria: "GitHub repository",
-      btnCopyRepoTitle: "Copy the link",
+      btnCopyRepoTitle: "Copy link",
       aboutLegalAria: "Legal documents",
       legalLoadError: "Could not load {file}.",
       errEmptyPayload: "Nothing to encode: fill in at least one field.",
