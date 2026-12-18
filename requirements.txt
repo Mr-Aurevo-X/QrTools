@@ -1,5 +1,5 @@
 # QrTools legacy Python host (pywebview)
 pywebview>=5.0
 qrcode[pil]>=7.4
-Pillow>=10.0
+Pillow>=13.0.0
 pyinstaller>=6.0
