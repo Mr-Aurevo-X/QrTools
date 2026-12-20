@@ -254,6 +254,9 @@
 
   let suiteLang = "fr";
   const t = (key) => (SUITE_I18N[suiteLang] && SUITE_I18N[suiteLang][key]) || SUITE_I18N.fr[key] || key;
+  const esc = (s) => String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
   const MODES = [
     { id: "text", key: "modeText" },
@@ -575,7 +578,7 @@
 
     const size = document.createElement("label");
     size.className = "field";
-    size.innerHTML = `<span>${t("size")} <strong class="range-val">${state.size}</strong></span>`;
+    size.innerHTML = `<span>${t("size")} <strong class="range-val">${esc(state.size)}</strong></span>`;
     const sizeIn = document.createElement("input");
     sizeIn.type = "range";
     sizeIn.min = "256";
