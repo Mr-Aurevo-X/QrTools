@@ -40,10 +40,19 @@ fn wifi_escape(v: &str) -> String {
 }
 
 fn escape_text(v: &str) -> String {
-    v.replace('\\', "\\\\")
+    v.replace("\r\n", "\n")
+        .replace('\r', "\n")
+        .replace('\\', "\\\\")
         .replace(';', "\\;")
         .replace(',', "\\,")
         .replace('\n', "\\n")
+}
+
+/// A coordinate as geo: URIs want it, plain digits with a dot: "+48,5" and ".5" are read, then rewritten.
+fn coordinate(typed: &str, max: f64) -> Option<String> {
+    let n: f64 = typed.trim().replace(',', ".").parse().ok()?;
+    // `+ 0.0` turns -0 into 0; Display never writes an exponent.
+    (n.abs() <= max).then(|| (n + 0.0).to_string())
 }
 
 pub fn normalize_url(raw: &str) -> String {
@@ -278,15 +287,14 @@ pub fn build_payload(mode: &str, fields: &Value) -> Value {
             p
         }
         "geo" => {
-            let lat = field(f, &["lat", "latitude"]).trim().replace(',', ".");
-            let lon = field(f, &["lon", "longitude"]).trim().replace(',', ".");
-            if lat.is_empty() && lon.is_empty() {
+            let lat = field(f, &["lat", "latitude"]);
+            let lon = field(f, &["lon", "longitude"]);
+            if lat.trim().is_empty() && lon.trim().is_empty() {
                 return json!({"ok": false, "error": "Empty payload", "payload": "", "mode": mode});
             }
-            let within = |v: &str, max: f64| v.parse::<f64>().is_ok_and(|n| n.abs() <= max);
-            if !within(&lat, 90.0) || !within(&lon, 180.0) {
+            let (Some(lat), Some(lon)) = (coordinate(&lat, 90.0), coordinate(&lon, 180.0)) else {
                 return json!({"ok": false, "error": "Invalid coordinates", "mode": mode});
-            }
+            };
             let label = field(f, &["label"]).trim().to_string();
             let mut p = format!("geo:{lat},{lon}");
             if !label.is_empty() {
@@ -424,6 +432,32 @@ mod tests {
             build_payload("geo", &json!({}))["error"],
             json!("Empty payload")
         );
+    }
+
+    #[test]
+    fn geo_writes_plain_decimal_numbers() {
+        for (typed, written) in [
+            ("+48.8", "48.8"),
+            (".5", "0.5"),
+            ("5.", "5"),
+            ("1e1", "10"),
+            ("-0", "0"),
+            (" 48,8566 ", "48.8566"),
+            ("-0.0000001", "-0.0000001"),
+        ] {
+            assert_eq!(
+                p("geo", json!({"lat": typed, "lon": "2"})),
+                format!("geo:{written},2")
+            );
+        }
+    }
+
+    #[test]
+    fn windows_line_breaks_leave_no_bare_carriage_return() {
+        let v = p("event", json!({"summary": "s", "description": "a\r\nb\rc"}));
+        assert!(v.contains("DESCRIPTION:a\\nb\\nc\r\n"), "{v:?}");
+        let v = p("vcard", json!({"fullName": "A", "note": "a\r\nb"}));
+        assert!(v.contains("NOTE:a\\nb\n"), "{v:?}");
     }
 
     #[test]

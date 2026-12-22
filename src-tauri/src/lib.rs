@@ -115,13 +115,30 @@ fn generate(
     border: Option<i64>,
     payload: Option<String>,
 ) -> Value {
+    let (made, qr) = make_qr(mode, fields, ecc, size, border, payload);
+    // A refused code replaces the previous one too: Save, Print and Copy must never use a code no longer on screen.
+    if let Ok(mut last) = state.0.lock() {
+        *last = qr;
+    }
+    made
+}
+
+/// The answer for the page and the code to keep, empty when there is none.
+fn make_qr(
+    mode: Option<String>,
+    fields: Option<Value>,
+    ecc: Option<String>,
+    size: Option<i64>,
+    border: Option<i64>,
+    payload: Option<String>,
+) -> (Value, LastQr) {
     let mode = mode.unwrap_or_else(|| "text".into());
     let (payload, built_mode) = match payload.filter(|p| !p.is_empty()) {
         Some(p) => (p, mode.clone()),
         None => {
             let built = payload::build_payload(&mode, &fields.unwrap_or(Value::Null));
             if built["ok"] != json!(true) {
-                return built;
+                return (built, LastQr::default());
             }
             (
                 built["payload"].as_str().unwrap_or("").to_string(),
@@ -133,18 +150,15 @@ fn generate(
     let border = clamp_i(border, 2, 1, 8);
     let r = match render::render_png(&payload, ecc.as_deref().unwrap_or("M"), size, border) {
         Ok(r) => r,
-        Err(e) => return err(e),
+        Err(e) => return (err(e), LastQr::default()),
     };
     let (b64, url) = render::data_url(&r.png);
-    let bytes = r.png.len();
-    if let Ok(mut last) = state.0.lock() {
-        last.png = Some(r.png);
-        last.payload = payload.clone();
-    }
-    json!({
+    let made = json!({
         "ok": true, "mode": built_mode, "payload": payload, "dataUrl": url, "pngBase64": b64,
-        "size": size, "ecc": r.ecc, "bytes": bytes, "version": r.version,
-    })
+        "size": size, "ecc": r.ecc, "bytes": r.png.len(), "version": r.version,
+    });
+    let png = Some(r.png);
+    (made, LastQr { png, payload })
 }
 
 #[tauri::command]
@@ -810,6 +824,30 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running QrTools");
+}
+
+#[cfg(test)]
+mod last_qr {
+    use super::*;
+
+    #[test]
+    fn a_refused_code_leaves_nothing_to_save_or_print() {
+        let geo = |lat: &str| {
+            let fields = json!({"lat": lat, "lon": "2.35"});
+            make_qr(Some("geo".into()), Some(fields), None, None, None, None)
+        };
+        let (made, qr) = geo("48.85");
+        assert_eq!(made["ok"], json!(true));
+        assert!(qr.png.is_some());
+        assert_eq!(qr.payload, "geo:48.85,2.35");
+        let (made, qr) = geo("91");
+        assert_eq!(made["error"], json!("Invalid coordinates"));
+        assert!(qr.png.is_none() && qr.payload.is_empty());
+        let too_long = Some("x".repeat(9000));
+        let (made, qr) = make_qr(None, None, None, None, None, too_long);
+        assert_eq!(made["ok"], json!(false));
+        assert!(qr.png.is_none());
+    }
 }
 
 #[cfg(test)]

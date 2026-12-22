@@ -642,6 +642,8 @@
         setStatus(errText(res, "fail"));
         showPreview("");
         el.payloadOut.value = "";
+        state.payload = ""; // "Copy payload" must not copy the previous code
+        state.dataUrl = "";
         return;
       }
       state.payload = res.payload || "";
