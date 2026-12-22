@@ -39,7 +39,7 @@ fn wifi_escape(v: &str) -> String {
         .replace('"', "\\\"")
 }
 
-fn escape_vcard(v: &str) -> String {
+fn escape_text(v: &str) -> String {
     v.replace('\\', "\\\\")
         .replace(';', "\\;")
         .replace(',', "\\,")
@@ -217,38 +217,34 @@ pub fn build_payload(mode: &str, fields: &Value) -> Value {
             let note = field(f, &["note"]).trim().to_string();
             let mut lines = vec!["BEGIN:VCARD".to_string(), "VERSION:3.0".to_string()];
             if !fname.is_empty() {
-                lines.push(format!("FN:{}", escape_vcard(&fname)));
+                lines.push(format!("FN:{}", escape_text(&fname)));
                 let first_ws = fname.find(char::is_whitespace);
                 match first_ws {
-                    None => lines.push(format!("N:{};;;;", escape_vcard(&fname))),
+                    None => lines.push(format!("N:{};;;;", escape_text(&fname))),
                     Some(i) => {
                         let first = &fname[..i];
                         let rest = fname[i..].trim_start();
-                        lines.push(format!(
-                            "N:{};{};;;",
-                            escape_vcard(rest),
-                            escape_vcard(first)
-                        ));
+                        lines.push(format!("N:{};{};;;", escape_text(rest), escape_text(first)));
                     }
                 }
             }
             if !org.is_empty() {
-                lines.push(format!("ORG:{}", escape_vcard(&org)));
+                lines.push(format!("ORG:{}", escape_text(&org)));
             }
             if !title.is_empty() {
-                lines.push(format!("TITLE:{}", escape_vcard(&title)));
+                lines.push(format!("TITLE:{}", escape_text(&title)));
             }
             if !tel.is_empty() {
-                lines.push(format!("TEL;TYPE=CELL:{}", escape_vcard(&tel)));
+                lines.push(format!("TEL;TYPE=CELL:{}", escape_text(&tel)));
             }
             if !email.is_empty() {
-                lines.push(format!("EMAIL;TYPE=INTERNET:{}", escape_vcard(&email)));
+                lines.push(format!("EMAIL;TYPE=INTERNET:{}", escape_text(&email)));
             }
             if !url.is_empty() {
-                lines.push(format!("URL:{}", escape_vcard(&url)));
+                lines.push(format!("URL:{}", escape_text(&url)));
             }
             if !note.is_empty() {
-                lines.push(format!("NOTE:{}", escape_vcard(&note)));
+                lines.push(format!("NOTE:{}", escape_text(&note)));
             }
             lines.push("END:VCARD".into());
             lines.join("\n")
@@ -282,8 +278,15 @@ pub fn build_payload(mode: &str, fields: &Value) -> Value {
             p
         }
         "geo" => {
-            let lat = field(f, &["lat", "latitude"]).trim().to_string();
-            let lon = field(f, &["lon", "longitude"]).trim().to_string();
+            let lat = field(f, &["lat", "latitude"]).trim().replace(',', ".");
+            let lon = field(f, &["lon", "longitude"]).trim().replace(',', ".");
+            if lat.is_empty() && lon.is_empty() {
+                return json!({"ok": false, "error": "Empty payload", "payload": "", "mode": mode});
+            }
+            let within = |v: &str, max: f64| v.parse::<f64>().is_ok_and(|n| n.abs() <= max);
+            if !within(&lat, 90.0) || !within(&lon, 180.0) {
+                return json!({"ok": false, "error": "Invalid coordinates", "mode": mode});
+            }
             let label = field(f, &["label"]).trim().to_string();
             let mut p = format!("geo:{lat},{lon}");
             if !label.is_empty() {
@@ -307,7 +310,7 @@ pub fn build_payload(mode: &str, fields: &Value) -> Value {
                 "VERSION:2.0".to_string(),
                 "PRODID:-//Mr-Aurevo-X//QrTools//EN".to_string(),
                 "BEGIN:VEVENT".to_string(),
-                format!("SUMMARY:{summary}"),
+                format!("SUMMARY:{}", escape_text(&summary)),
             ];
             for (key, dt) in [("DTSTART", &dtstart), ("DTEND", &dtend)] {
                 if dt.is_empty() {
@@ -320,10 +323,10 @@ pub fn build_payload(mode: &str, fields: &Value) -> Value {
                 }
             }
             if !location.is_empty() {
-                lines.push(format!("LOCATION:{location}"));
+                lines.push(format!("LOCATION:{}", escape_text(&location)));
             }
             if !description.is_empty() {
-                lines.push(format!("DESCRIPTION:{}", description.replace('\n', "\\n")));
+                lines.push(format!("DESCRIPTION:{}", escape_text(&description)));
             }
             lines.push("END:VEVENT".into());
             lines.push("END:VCALENDAR".into());
@@ -398,6 +401,40 @@ mod tests {
         );
         assert!(v.contains("N:Paul Dupont;Jean;;;"));
         assert!(v.contains("TEL;TYPE=CELL:+32 1"));
+    }
+
+    #[test]
+    fn geo_accepts_decimal_comma_and_refuses_bad_coordinates() {
+        assert_eq!(
+            p("geo", json!({"lat": "48,85", "lon": "-2,35"})),
+            "geo:48.85,-2.35"
+        );
+        for (lat, lon) in [
+            ("91", "0"),
+            ("0", "181"),
+            ("abc", "2"),
+            ("48.8", ""),
+            ("", "2"),
+        ] {
+            let r = build_payload("geo", &json!({"lat": lat, "lon": lon}));
+            assert_eq!(r["ok"], json!(false), "{lat} / {lon}");
+            assert_eq!(r["error"], json!("Invalid coordinates"), "{lat} / {lon}");
+        }
+        assert_eq!(
+            build_payload("geo", &json!({}))["error"],
+            json!("Empty payload")
+        );
+    }
+
+    #[test]
+    fn ics_text_fields_are_escaped() {
+        let v = p(
+            "event",
+            json!({"summary": "a,b;c\\d", "location": "Rue 1, Bxl; BE", "description": "x,y\nz"}),
+        );
+        assert!(v.contains("SUMMARY:a\\,b\\;c\\\\d\r\n"), "{v}");
+        assert!(v.contains("LOCATION:Rue 1\\, Bxl\\; BE\r\n"), "{v}");
+        assert!(v.contains("DESCRIPTION:x\\,y\\nz\r\n"), "{v}");
     }
 
     #[test]

@@ -53,6 +53,7 @@
       legalLoadError: "Impossible de charger {file}.",
       errEmptyPayload: "Rien à encoder : remplis au moins un champ.",
       errNoQr: "Aucun QR généré pour l’instant.",
+      errInvalidGeo: "Coordonnées invalides : latitude entre -90 et 90, longitude entre -180 et 180.",
       aboutLegalTerms: "CGU",
       aboutLegalPrivacy: "Confidentialité",
       aboutLegalMentions: "Mentions",
@@ -173,6 +174,7 @@
       legalLoadError: "Could not load {file}.",
       errEmptyPayload: "Nothing to encode: fill in at least one field.",
       errNoQr: "No QR code generated yet.",
+      errInvalidGeo: "Invalid coordinates: latitude from -90 to 90, longitude from -180 to 180.",
       aboutLegalTerms: "Terms",
       aboutLegalPrivacy: "Privacy",
       aboutLegalMentions: "Legal notice",
@@ -619,7 +621,7 @@
   }
 
   // Host errors are English codes; show the known ones in the interface language.
-  const HOST_ERRORS = { "Empty payload": "errEmptyPayload", "No QR generated yet": "errNoQr" };
+  const HOST_ERRORS = { "Empty payload": "errEmptyPayload", "No QR generated yet": "errNoQr", "Invalid coordinates": "errInvalidGeo" };
   function errText(res, fallbackKey) {
     const raw = res && res.error;
     if (!raw) return t(fallbackKey);

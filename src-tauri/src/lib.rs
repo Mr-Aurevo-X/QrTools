@@ -183,6 +183,30 @@ async fn save_png(
     })
 }
 
+/// Removes the `QrTools_<stamp>.png` files left by earlier prints. The print
+/// verb hands the file to another program, so only old ones can go.
+fn purge_old_prints(dir: &Path, max_age: std::time::Duration) {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let is_print = name
+            .strip_prefix("QrTools_")
+            .and_then(|n| n.strip_suffix(".png"))
+            .is_some_and(|n| !n.is_empty() && n.bytes().all(|c| c.is_ascii_digit()));
+        let is_old = entry
+            .metadata()
+            .and_then(|m| m.modified())
+            .ok()
+            .and_then(|t| t.elapsed().ok())
+            .is_some_and(|age| age > max_age);
+        if is_print && is_old {
+            let _ = std::fs::remove_file(entry.path());
+        }
+    }
+}
+
 #[tauri::command]
 fn print_image(state: State<'_, AppState>) -> Value {
     let png = state.0.lock().ok().and_then(|l| l.png.clone());
@@ -193,13 +217,18 @@ fn print_image(state: State<'_, AppState>) -> Value {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_millis())
         .unwrap_or(0);
-    let path = std::env::temp_dir().join(format!("QrTools_{stamp}.png"));
+    let dir = std::env::temp_dir();
+    purge_old_prints(&dir, std::time::Duration::from_secs(3600));
+    let path = dir.join(format!("QrTools_{stamp}.png"));
     if let Err(e) = std::fs::write(&path, png) {
         return err(e);
     }
     match shell_print(&path) {
         Ok(()) => json!({"ok": true, "path": path.to_string_lossy()}),
-        Err(e) => err(e),
+        Err(e) => {
+            let _ = std::fs::remove_file(&path);
+            err(e)
+        }
     }
 }
 
@@ -781,6 +810,32 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running QrTools");
+}
+
+#[cfg(test)]
+mod print_temp {
+    use super::*;
+
+    #[test]
+    fn old_print_files_are_purged() {
+        let dir = std::env::temp_dir().join(format!("qrtools-purge-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let old = std::time::SystemTime::now() - std::time::Duration::from_secs(7200);
+        let touch = |name: &str, mtime: std::time::SystemTime| {
+            let f = std::fs::File::create(dir.join(name)).unwrap();
+            f.set_modified(mtime).unwrap();
+        };
+        touch("QrTools_100.png", old);
+        touch("QrTools_200.png", std::time::SystemTime::now());
+        touch("Other_100.png", old);
+        touch("QrTools_100.txt", old);
+        purge_old_prints(&dir, std::time::Duration::from_secs(3600));
+        assert!(!dir.join("QrTools_100.png").exists());
+        assert!(dir.join("QrTools_200.png").exists());
+        assert!(dir.join("Other_100.png").exists());
+        assert!(dir.join("QrTools_100.txt").exists());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
 }
 
 #[cfg(test)]
