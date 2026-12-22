@@ -3,6 +3,10 @@
  * Copyright (C) 2026 Mr-Aurevo-X
  * Author: Mr-Aurevo-X | https://github.com/Mr-Aurevo-X
  */
+/* The kit gives images and cards a display of their own: without this, a refused code stayed on screen, still scannable. */
+[hidden] {
+  display: none !important;
+}
 .mode-tabs {
   display: flex;
   flex-wrap: wrap;
