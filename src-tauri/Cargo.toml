@@ -1,6 +1,6 @@
 [package]
 name = "qrtools"
-version = "2.2.3"
+version = "2.2.4"
 description = "QrTools, local multi-payload QR code generator"
 authors = ["Mr-Aurevo-X"]
 license = "GPL-3.0-or-later"

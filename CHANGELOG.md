@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.2.4
+
+- Location codes: a decimal comma works (48,85 is read as 48.85; it used to make a wrong code), and coordinates that are
+  out of range or incomplete are refused with a clear message.
+- Calendar codes: commas, semicolons and backslashes in the title, the place and the description are now written the way
+  calendar apps expect.
+- After a refused entry, the previous code is really gone: it stayed on screen, still scannable, and Save, Print and Copy
+  kept using it.
+- Printing: the temporary images of earlier prints, once an hour old, are removed at the next print.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 2.2.3
 
 Security patch release.
