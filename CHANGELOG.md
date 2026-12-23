@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.5
+
+- New app icon.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 2.2.4
 
 - Location codes: a decimal comma works (48,85 is read as 48.85; it used to make a wrong code), and coordinates that are
