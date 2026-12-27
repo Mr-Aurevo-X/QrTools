@@ -2,7 +2,7 @@
 
 A local QR code generator for Windows: make one code or a whole batch from text, links, Wi-Fi, contacts and more, then save, print or export them as PNG or ZIP.
 
-[![Latest release](https://img.shields.io/github/v/release/Mr-Aurevo-X/QrTools?style=flat-square&label=&color=e53935)](https://github.com/Mr-Aurevo-X/QrTools/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/MrAurevo/QrTools?style=flat-square&label=&color=e53935)](https://github.com/MrAurevo/QrTools/releases/latest)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-informational?style=flat-square)
 
@@ -20,7 +20,7 @@ A local QR code generator for Windows: make one code or a whole batch from text,
 
 ## Download
 
-Get the latest version from [Releases](https://github.com/Mr-Aurevo-X/QrTools/releases/latest):
+Get the latest version from [Releases](https://github.com/MrAurevo/QrTools/releases/latest):
 
 - **`QrTools_<version>_x64-setup.exe`**: the installer. It installs for the current user, without administrator rights, and adds a Start menu shortcut. Uninstall it from Windows Settings › Apps. To update, run the newer installer: your preferences are kept.
 
@@ -76,7 +76,7 @@ Versions up to 2.0.2 were built with Python, pywebview and PyInstaller. That cod
 
 ## Support the project
 
-If QrTools is useful to you, you can support the author: https://github.com/Mr-Aurevo-X#user-content-support. Donations are voluntary, not a license fee, and buy no support, update or right; see [TERMS.md](TERMS.md).
+If QrTools is useful to you, you can support the author: https://mraurevo.com/#support. Donations are voluntary, not a license fee, and buy no support, update or right; see [TERMS.md](TERMS.md).
 
 ## Security
 
@@ -96,4 +96,4 @@ QrTools is provided as is, without warranty of any kind.
 
 ---
 
-https://mr-aurevo-x.github.io
+https://mraurevo.com
