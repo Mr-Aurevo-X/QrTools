@@ -33,6 +33,10 @@ SETTINGS_NAME = "QrTools-settings.json"
 
 APP_NAME = "QrTools"
 
+# The repositories are moving from Mr-Aurevo-X to MrAurevo. GitHub redirects the old address, and
+# html_url then names the new owner. Exact names only, compared in lower case.
+_ALLOWED_RELEASE_ORGS = frozenset({"mr-aurevo-x", "mraurevo"})
+
 # Paths refreshed from a source zip (never wipe .venv / local exe leftovers)
 REFRESH_TOP = (
     "host",
@@ -135,7 +139,7 @@ def open_release_url(url: str = "") -> dict[str, Any]:
     if (
         parsed.scheme != "https"
         or host not in {"github.com", "www.github.com"}
-        or org != "mr-aurevo-x"
+        or org not in _ALLOWED_RELEASE_ORGS
         or "/releases" not in (parsed.path or "").lower()
     ):
         return {"ok": False, "error": "release URL rejected"}

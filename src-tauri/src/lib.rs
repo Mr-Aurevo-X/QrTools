@@ -637,6 +637,28 @@ fn apply_update() -> Value {
     })
 }
 
+/// Owners accepted for a release page. The repositories are moving from Mr-Aurevo-X to MrAurevo:
+/// GitHub redirects the old address, and `html_url` then names the new owner. Exact names only,
+/// compared in lower case.
+const RELEASE_OWNERS: [&str; 2] = ["mr-aurevo-x", "mraurevo"];
+
+fn allowed_release_url(raw: &str) -> bool {
+    let Some(rest) = raw.strip_prefix("https://") else {
+        return false;
+    };
+    let (host, path) = rest.split_once('/').unwrap_or((rest, ""));
+    let host = host.to_lowercase();
+    let org = path
+        .split('/')
+        .find(|p| !p.is_empty())
+        .unwrap_or("")
+        .to_lowercase();
+    let path_only = path.split(['?', '#']).next().unwrap_or("").to_lowercase();
+    (host == "github.com" || host == "www.github.com")
+        && RELEASE_OWNERS.contains(&org.as_str())
+        && path_only.contains("/releases")
+}
+
 #[tauri::command]
 fn open_release_page(app: AppHandle, url: Option<String>) -> Value {
     let raw = url
@@ -648,22 +670,7 @@ fn open_release_page(app: AppHandle, url: Option<String>) -> Value {
                 settings::RELEASE_REPO
             )
         });
-    let ok = (|| {
-        let rest = raw.strip_prefix("https://")?;
-        let (host, path) = rest.split_once('/').unwrap_or((rest, ""));
-        let host = host.to_lowercase();
-        let org = path
-            .split('/')
-            .find(|p| !p.is_empty())
-            .unwrap_or("")
-            .to_lowercase();
-        let path_only = path.split(['?', '#']).next().unwrap_or("").to_lowercase();
-        ((host == "github.com" || host == "www.github.com")
-            && org == "mr-aurevo-x"
-            && path_only.contains("/releases"))
-        .then_some(())
-    })();
-    if ok.is_none() {
+    if !allowed_release_url(&raw) {
         return err("release URL rejected");
     }
     match app.opener().open_url(&raw, None::<&str>) {
@@ -918,5 +925,33 @@ mod parity {
             }
         }
         assert_eq!(bad, 0, "{bad} parity mismatches");
+    }
+}
+
+#[cfg(test)]
+mod release_owner {
+    use super::*;
+
+    #[test]
+    fn both_owners_are_accepted_and_nothing_else() {
+        for ok in [
+            "https://github.com/Mr-Aurevo-X/QrTools/releases/tag/v9.0.0",
+            "https://github.com/MrAurevo/QrTools/releases/tag/v9.0.0",
+            "https://github.com/mraurevo/QrTools/releases/latest",
+        ] {
+            assert!(allowed_release_url(ok), "{ok}");
+        }
+        for bad in [
+            "https://github.com/mraurevo-x/QrTools/releases/tag/v9.0.0",
+            "https://github.com/mr-aurevo/QrTools/releases/tag/v9.0.0",
+            "https://github.com/evil/MrAurevo/QrTools/releases/tag/v9.0.0",
+            "https://github.com.evil.example/MrAurevo/QrTools/releases/tag/v9.0.0",
+            "https://github.com@evil.example/MrAurevo/QrTools/releases/tag/v9.0.0",
+            "http://github.com/MrAurevo/QrTools/releases/tag/v9.0.0",
+            "https://github.com/MrAurevo/QrTools",
+            "",
+        ] {
+            assert!(!allowed_release_url(bad), "{bad}");
+        }
     }
 }
