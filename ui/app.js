@@ -283,7 +283,7 @@
     hidePw: true,
     fields: {
       text: "QrTools — Mr-Aurevo",
-      url: "https://github.com/Mr-Aurevo-X",
+      url: "https://github.com/MrAurevo",
       ssid: "",
       password: "",
       auth: "WPA",
