@@ -1,8 +1,8 @@
 Mentions légales — QrTools
 
 Produit : QrTools
-Éditeur : Mr-Aurevo-X — https://mr-aurevo-x.github.io
-Copyright (C) 2026 Mr-Aurevo-X
+Éditeur : Mr-Aurevo — https://mr-aurevo-x.github.io
+Copyright (C) 2026 Mr-Aurevo
 
 QrTools est un logiciel libre sous licence GPL-3.0-or-later (GNU General Public License, version 3 ou ultérieure). Le texte complet de la licence est dans le fichier LICENSE installé avec l'app.
 

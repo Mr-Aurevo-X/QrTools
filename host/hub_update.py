@@ -234,7 +234,7 @@ def about_local_paths(app_dir: Path, *, hub_id: str | None = None) -> dict[str, 
             "id": "settings",
             "label": "Préférences (accent, langue, vérif. maj)",
             "path": str(user_settings_path()),
-            "hint": "Fichier partagé Mr-Aurevo-X — à garder si d’autres apps l’utilisent.",
+            "hint": "Fichier partagé Mr-Aurevo — à garder si d’autres apps l’utilisent.",
         }
     )
 

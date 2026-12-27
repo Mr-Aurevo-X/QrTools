@@ -1,6 +1,6 @@
 Conditions d'utilisation — QrTools
 
-Éditeur : Mr-Aurevo-X · Produit : QrTools
+Éditeur : Mr-Aurevo · Produit : QrTools
 
 Ces conditions décrivent comment QrTools est fourni. Elles ne limitent pas les droits que vous donne la licence.
 
@@ -8,10 +8,10 @@ Ces conditions décrivent comment QrTools est fourni. Elles ne limitent pas les 
 QrTools est un logiciel libre sous licence GNU General Public License, version 3 ou (à votre choix) toute version ultérieure (GPL-3.0-or-later, fichier LICENSE installé avec l'app). Vous pouvez l'utiliser pour tout usage, l'étudier, le modifier et le redistribuer, modifié ou non, aux conditions de cette licence.
 Code source : https://github.com/Mr-Aurevo-X/QrTools
 Versions officielles : les GitHub Releases de ce dépôt. Les versions publiées avant la 2.2.0 restent sous leur licence d'origine (PolyForm Noncommercial 1.0.0).
-Les noms « Mr-Aurevo-X » et « QrTools » et les icônes : voir TRADEMARK.md.
+Les noms « Mr-Aurevo » et « QrTools » et les icônes : voir TRADEMARK.md.
 
 2. Sans garantie
-QrTools est fourni EN L'ÉTAT, SANS AUCUNE GARANTIE, dans les limites permises par la loi (articles 15 et 16 de la GPL). Vérifiez un QR code avec un lecteur avant de l'imprimer ou de le diffuser. Vous êtes responsable du contenu que vous encodez. Mr-Aurevo-X n'est pas responsable des versions modifiées distribuées par d'autres.
+QrTools est fourni EN L'ÉTAT, SANS AUCUNE GARANTIE, dans les limites permises par la loi (articles 15 et 16 de la GPL). Vérifiez un QR code avec un lecteur avant de l'imprimer ou de le diffuser. Vous êtes responsable du contenu que vous encodez. Mr-Aurevo n'est pas responsable des versions modifiées distribuées par d'autres.
 
 3. Aucune mise à jour garantie
 Aucune obligation de publier de nouvelles versions. Pas de mise à jour automatique : si la vérification facultative trouve une version plus récente, l'app propose seulement d'ouvrir la page de la release. Vous installez vous-même la nouvelle version.

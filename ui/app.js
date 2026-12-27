@@ -12,7 +12,7 @@
   const SUITE_I18N = {
     fr: {
       tagline: "QR · multi-contenus",
-      copyright: "Copyright (C) 2026 Mr-Aurevo-X — logiciel libre, GPL-3.0-or-later",
+      copyright: "Copyright (C) 2026 Mr-Aurevo — logiciel libre, GPL-3.0-or-later",
       title: "QrTools",
       subtitle: "Aperçu live · ECC · PNG",
       featuresTitle: "Fonctions",
@@ -24,7 +24,7 @@
         "100% sans télémétrie — seule connexion : vérif. versions",
       aboutTitle: "À propos — QrTools",
       aboutBody:
-        "Générateur de QR codes Mr-Aurevo-X. 100% gratuit, 100% local. Mise à jour non garantie (pas d’obligation). L’app peut vérifier GitHub Releases et proposer d’ouvrir la page de la nouvelle version.",
+        "Générateur de QR codes Mr-Aurevo. 100% gratuit, 100% local. Mise à jour non garantie (pas d’obligation). L’app peut vérifier GitHub Releases et proposer d’ouvrir la page de la nouvelle version.",
       aboutRights:
         "Logiciel libre : vous pouvez l’utiliser, l’étudier, le modifier et le redistribuer selon la licence GPL-3.0-or-later. Fourni en l’état, sans aucune garantie.",
       btnAbout: "À propos",
@@ -38,7 +38,7 @@
       aboutHintOn: "Quand activé : un appel API GitHub au démarrage (lecture seule, pas de téléchargement).",
       aboutHintOff: "Désactivé : aucune requête GitHub. 100% local hors actions utilisateur.",
       aboutVersion: "Version {ver}",
-      aboutCraftedBy: "façonné par Mr-Aurevo-X",
+      aboutCraftedBy: "façonné par Mr-Aurevo",
       supportCrypto: "Dons crypto",
       supportAria: "Soutien facultatif",
       winGroup: "Fenêtre",
@@ -60,7 +60,7 @@
       aboutLegalNotices: "Notices",
       btnOpenRelease: "Ouvrir sur GitHub",
       aboutPathsTitle: "Chemins locaux (désinstall / ménage)",
-      aboutPathsIntro: "Identifie clairement quoi supprimer. Les préférences partagées Mr-Aurevo-X restent si d’autres apps les utilisent.",
+      aboutPathsIntro: "Identifie clairement quoi supprimer. Les préférences partagées Mr-Aurevo restent si d’autres apps les utilisent.",
       aboutPathCopied: "Chemin copié.",
       btnCopyPath: "Copier",
       btnDisableUpdateCheck: "Désactiver la vérif. GitHub",
@@ -133,7 +133,7 @@
     },
     en: {
       tagline: "QR · multi-payloads",
-      copyright: "Copyright (C) 2026 Mr-Aurevo-X — free software, GPL-3.0-or-later",
+      copyright: "Copyright (C) 2026 Mr-Aurevo — free software, GPL-3.0-or-later",
       title: "QrTools",
       subtitle: "Live preview · ECC · PNG",
       featuresTitle: "Features",
@@ -145,7 +145,7 @@
         "100% no telemetry — only network: version check",
       aboutTitle: "About — QrTools",
       aboutBody:
-        "Mr-Aurevo-X QR generator. 100% free, 100% local. Updates not guaranteed (no obligation). The app can check GitHub Releases and offer to open the new release page.",
+        "Mr-Aurevo QR generator. 100% free, 100% local. Updates not guaranteed (no obligation). The app can check GitHub Releases and offer to open the new release page.",
       aboutRights:
         "Free software: you may use, study, change and share it under GPL-3.0-or-later. Provided as is, without warranty of any kind.",
       btnAbout: "About",
@@ -159,7 +159,7 @@
       aboutHintOn: "When on: one GitHub API call at startup (read-only, no download).",
       aboutHintOff: "Off: no GitHub requests. 100% local except user actions.",
       aboutVersion: "Version {ver}",
-      aboutCraftedBy: "crafted by Mr-Aurevo-X",
+      aboutCraftedBy: "crafted by Mr-Aurevo",
       supportCrypto: "Crypto tips",
       supportAria: "Optional support",
       winGroup: "Window",
@@ -181,7 +181,7 @@
       aboutLegalNotices: "Notices",
       btnOpenRelease: "Open on GitHub",
       aboutPathsTitle: "Local paths (uninstall / cleanup)",
-      aboutPathsIntro: "Clear labels for what to remove. Shared Mr-Aurevo-X prefs stay if other apps use them.",
+      aboutPathsIntro: "Clear labels for what to remove. Shared Mr-Aurevo prefs stay if other apps use them.",
       aboutPathCopied: "Path copied.",
       btnCopyPath: "Copy",
       btnDisableUpdateCheck: "Disable GitHub update check",
@@ -282,7 +282,7 @@
     border: 2,
     hidePw: true,
     fields: {
-      text: "QrTools — Mr-Aurevo-X",
+      text: "QrTools — Mr-Aurevo",
       url: "https://github.com/Mr-Aurevo-X",
       ssid: "",
       password: "",
