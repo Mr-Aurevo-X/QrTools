@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.7
+
+- About shows the project's new address: github.com/MrAurevo/QrTools.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 2.2.6
 
 - The title bar shows the app name and version.
