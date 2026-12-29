@@ -9,7 +9,7 @@ no crash reporting. Mr-Aurevo-X runs no server and receives nothing from the app
 
 | When | Request | Who receives it | What is sent |
 |---|---|---|---|
-| A moment after start-up, **only if** "Check for new versions on GitHub" is on in **About** (on by default) | `GET https://api.github.com/repos/Mr-Aurevo-X/QrTools/releases/latest` | GitHub (Microsoft) | Your IP address and the usual headers of the Microsoft Edge WebView2 browser engine (user agent, language). No content you typed, no identifier. |
+| A moment after start-up, **only if** "Check for new versions on GitHub" is on in **About** (on by default) | `GET https://api.github.com/repos/MrAurevo/QrTools/releases/latest` | GitHub (Microsoft) | Your IP address and the usual headers of the Microsoft Edge WebView2 browser engine (user agent, language). No content you typed, no identifier. |
 
 Turn the check off in **About**: QrTools then makes no network request on its own.
 
@@ -46,5 +46,5 @@ QrTools does not keep a history of the codes you generate. **About** lists the p
 
 ## 4. Contact
 
-<https://github.com/Mr-Aurevo-X/QrTools/issues> (public) or, for security problems,
+<https://github.com/MrAurevo/QrTools/issues> (public) or, for security problems,
 [SECURITY.md](SECURITY.md) (private).

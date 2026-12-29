@@ -2,7 +2,7 @@
 
 QrTools ships through the GitHub Releases of this repository:
 
-**https://github.com/Mr-Aurevo-X/QrTools/releases**
+**https://github.com/MrAurevo/QrTools/releases**
 
 Each release carries:
 

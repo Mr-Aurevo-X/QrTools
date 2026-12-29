@@ -6,7 +6,7 @@ These terms describe how QrTools is provided. They do not restrict the rights th
 
 1. License
 QrTools is free software under the GNU General Public License, version 3 or (at your option) any later version (GPL-3.0-or-later, file LICENSE installed with the app). You may use it for any purpose, study and change it, and share it, changed or not, under the conditions of that license.
-Source code: https://github.com/Mr-Aurevo-X/QrTools
+Source code: https://github.com/MrAurevo/QrTools
 Official builds: the GitHub Releases of that repository. Releases published before version 2.2.0 remain under their original license (PolyForm Noncommercial 1.0.0).
 The names "Mr-Aurevo" and "QrTools" and the app icons: see TRADEMARK.md.
 

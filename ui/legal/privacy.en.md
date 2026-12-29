@@ -5,7 +5,7 @@ Publisher: Mr-Aurevo · Product: QrTools
 QrTools generates QR codes on your computer. No account, no analytics, no telemetry, no crash reporting. Mr-Aurevo runs no server and receives nothing from the app.
 
 1. Network
-One automatic request, and only if "Check for new versions on GitHub" is on in About (on by default): shortly after start-up, GET https://api.github.com/repos/Mr-Aurevo-X/QrTools/releases/latest. GitHub (Microsoft) receives your IP address and the usual headers of the WebView2 engine (user agent, language). Nothing you typed, no identifier.
+One automatic request, and only if "Check for new versions on GitHub" is on in About (on by default): shortly after start-up, GET https://api.github.com/repos/MrAurevo/QrTools/releases/latest. GitHub (Microsoft) receives your IP address and the usual headers of the WebView2 engine (user agent, language). Nothing you typed, no identifier.
 Turn the option off in About: QrTools then makes no network request on its own.
 The texts you type, the files you import and the QR codes you make are never sent anywhere.
 Links you click open in your browser under those sites' own policies: "Open on GitHub" (github.com), "Discord" (discord.com). "Crypto tips" opens nothing: the address you choose is copied to the clipboard.
@@ -26,4 +26,4 @@ QrTools keeps no history of the codes you generate. The "Local paths" section of
 4) Delete the QrTools_*.png files in %TEMP% and your exports.
 
 4. Contact
-https://github.com/Mr-Aurevo-X/QrTools/issues (public); security problems: SECURITY.md (private).
+https://github.com/MrAurevo/QrTools/issues (public); security problems: SECURITY.md (private).

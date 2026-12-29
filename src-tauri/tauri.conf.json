@@ -46,7 +46,7 @@
       "../TRADEMARK.md": "TRADEMARK.md"
     },
     "shortDescription": "Local QR code generator",
-    "longDescription": "QrTools: local multi-payload QR code generator by Mr-Aurevo. Free software under GPL-3.0-or-later, source code at https://github.com/Mr-Aurevo-X/QrTools.",
+    "longDescription": "QrTools: local multi-payload QR code generator by Mr-Aurevo. Free software under GPL-3.0-or-later, source code at https://github.com/MrAurevo/QrTools.",
     "windows": {
       "nsis": {
         "installerIcon": "icons/icon.ico",

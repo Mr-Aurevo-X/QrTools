@@ -1,6 +1,6 @@
 Licences et composants tiers — QrTools
 
-QrTools : GPL-3.0-or-later (fichier LICENSE). Code source : https://github.com/Mr-Aurevo-X/QrTools
+QrTools : GPL-3.0-or-later (fichier LICENSE). Code source : https://github.com/MrAurevo/QrTools
 
 Composants tiers, chacun sous sa propre licence, toutes compatibles avec la GPL :
 - Tauri 2 et les crates Rust utilisées (qrcode, image, zip, arboard, serde, base64, windows-sys…) : surtout MIT et Apache-2.0, aussi BSD, Zlib, MPL-2.0, Unicode-3.0, BSL-1.0, Unlicense, CC0-1.0

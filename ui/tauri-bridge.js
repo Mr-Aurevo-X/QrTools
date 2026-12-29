@@ -50,7 +50,7 @@
   /** Port of updater.check_for_update — GitHub "latest release" via fetch (CSP allows api.github.com). */
   async function checkForUpdate() {
     const st = await call("get_update_state");
-    const repo = (st && st.repo) || "Mr-Aurevo-X/QrTools";
+    const repo = (st && st.repo) || "MrAurevo/QrTools";
     const local = (st && st.local) || "0.0.0";
     const meta = {
       autoUpdate: !!(st && st.autoUpdate),

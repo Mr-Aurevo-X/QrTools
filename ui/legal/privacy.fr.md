@@ -5,7 +5,7 @@ Confidentialité — QrTools
 QrTools génère les QR codes sur votre ordinateur. Pas de compte, pas de statistiques, pas de télémétrie, pas de rapport de plantage. Mr-Aurevo n'a aucun serveur et ne reçoit rien de l'app.
 
 1. Réseau
-Une seule requête automatique, et seulement si « Vérifier les nouvelles versions sur GitHub » est activé dans À propos (activé par défaut) : peu après le démarrage, GET https://api.github.com/repos/Mr-Aurevo-X/QrTools/releases/latest. GitHub (Microsoft) reçoit votre adresse IP et les en-têtes habituels du moteur WebView2 (user agent, langue). Rien de ce que vous tapez, aucun identifiant.
+Une seule requête automatique, et seulement si « Vérifier les nouvelles versions sur GitHub » est activé dans À propos (activé par défaut) : peu après le démarrage, GET https://api.github.com/repos/MrAurevo/QrTools/releases/latest. GitHub (Microsoft) reçoit votre adresse IP et les en-têtes habituels du moteur WebView2 (user agent, langue). Rien de ce que vous tapez, aucun identifiant.
 Décochez l'option dans À propos : QrTools ne fait alors plus aucune requête de lui-même.
 Les textes saisis, les fichiers importés et les QR codes produits ne sont jamais envoyés.
 Liens cliqués, ouverts dans votre navigateur et soumis à la politique de ces sites : « Ouvrir sur GitHub » (github.com), « Discord » (discord.com). « Dons crypto » n'ouvre rien : l'adresse choisie est copiée dans le presse-papiers.
@@ -26,4 +26,4 @@ QrTools ne garde pas d'historique des codes générés. La section « Chemins lo
 4) Supprimer les fichiers QrTools_*.png de %TEMP% et vos exports.
 
 4. Contact
-https://github.com/Mr-Aurevo-X/QrTools/issues (public) ; failles de sécurité : SECURITY.md (privé).
+https://github.com/MrAurevo/QrTools/issues (public) ; failles de sécurité : SECURITY.md (privé).

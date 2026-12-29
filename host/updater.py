@@ -24,9 +24,9 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-RELEASE_REPO = "Mr-Aurevo-X/QrTools"
+RELEASE_REPO = "MrAurevo/QrTools"
 API_LATEST = f"https://api.github.com/repos/{RELEASE_REPO}/releases/latest"
-USER_AGENT = "QrTools-Updater/1.0 (+https://github.com/Mr-Aurevo-X/QrTools)"
+USER_AGENT = "QrTools-Updater/1.0 (+https://github.com/MrAurevo/QrTools)"
 EXE_NAME = "QrTools.exe"
 VERSION_NAME = "VERSION"
 SETTINGS_NAME = "QrTools-settings.json"
