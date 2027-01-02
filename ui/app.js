@@ -283,7 +283,7 @@
     hidePw: true,
     fields: {
       text: "QrTools — Mr-Aurevo",
-      url: "https://github.com/MrAurevo",
+      url: "",
       ssid: "",
       password: "",
       auth: "WPA",
@@ -629,7 +629,8 @@
     return `${t(fallbackKey)} (${raw})`;
   }
 
-  async function generate() {
+  // `asked`: the Generate button. The live preview of an empty form is not a failure.
+  async function generate(asked) {
     const api = await apiReady();
     if (!api || !api.generate) {
       setStatus(t("hostMissing"));
@@ -639,7 +640,8 @@
     try {
       const res = await api.generate(state.mode, collectFields(), state.ecc, state.size, state.border);
       if (!res || !res.ok) {
-        setStatus(errText(res, "fail"));
+        const untouched = !asked && res && res.error === "Empty payload";
+        setStatus(untouched ? t("ready") : errText(res, "fail"));
         showPreview("");
         el.payloadOut.value = "";
         state.payload = ""; // "Copy payload" must not copy the previous code
@@ -1079,7 +1081,7 @@
     } catch (_) {}
   }
 
-  el.btnGenerate.addEventListener("click", generate);
+  el.btnGenerate.addEventListener("click", () => generate(true));
   el.btnSave.addEventListener("click", savePng);
   if (el.btnPrint) el.btnPrint.addEventListener("click", printImage);
   el.btnCopyImg.addEventListener("click", copyImage);
