@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.8
+
+- The address field is empty at start: no example link, and no error or code until you type.
+- CSV lists can now be separated by semicolons (as French Excel saves them), tabs or commas, with or without a `sep=`
+  line. Wi-Fi and MeCard contents keep their own semicolons.
+
+Windows builds are not code-signed; SmartScreen may warn. Each asset is listed with its SHA-256 in `SHA256SUMS.txt`.
+
 ## 2.2.7
 
 - About shows the project's new address: github.com/MrAurevo/QrTools.
